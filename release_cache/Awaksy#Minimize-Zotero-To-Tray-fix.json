@@ -1,0 +1,20 @@
+{
+  "last_checked": "2026-12-04T12:22:26.090057+00:00",
+  "checked_releases": [
+    {
+      "tag": "v2.0.2",
+      "published_at": "2026-12-03T09:58:16Z",
+      "xpi_asset_id": 826580680,
+      "xpi_name": "minimize-zotero-to-tray-2.0.2.xpi",
+      "xpi_download_url": "https://github.com/Awaksy/Minimize-Zotero-To-Tray-fix/releases/download/v2.0.2/minimize-zotero-to-tray-2.0.2.xpi",
+      "addon_id": "minimize-zotero-to-tray-fix@awaksy.github.io",
+      "addon_name": "Minimize Zotero To Tray Fix",
+      "addon_version": "2.0.2",
+      "addon_description": "Minimize Zotero to the Windows system tray, with tray Quit/Restart, a safe global hotkey and a fast native helper.",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "*",
+      "update_url": "https://raw.githubusercontent.com/Awaksy/Minimize-Zotero-To-Tray-fix/main/update.json",
+      "parse_success": true
+    }
+  ]
+}
