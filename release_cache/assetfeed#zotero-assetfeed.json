@@ -1,0 +1,20 @@
+{
+  "last_checked": "2026-12-03T01:36:57.986518+00:00",
+  "checked_releases": [
+    {
+      "tag": "v1.0.0",
+      "published_at": "2026-11-30T14:17:05Z",
+      "xpi_asset_id": 812977123,
+      "xpi_name": "zotero-assetfeed-1.0.0.xpi",
+      "xpi_download_url": "https://github.com/assetfeed/zotero-assetfeed/releases/download/v1.0.0/zotero-assetfeed-1.0.0.xpi",
+      "addon_id": "ai-detector@assetfeed.com",
+      "addon_name": "AssetFeed AI Detector",
+      "addon_version": "1.0.0",
+      "addon_description": "Checks the abstract of an item or the text of a note for AI-written text with the AssetFeed AI Detector.",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "*",
+      "update_url": "https://github.com/assetfeed/zotero-assetfeed/releases/latest/download/update.json",
+      "parse_success": true
+    }
+  ]
+}
