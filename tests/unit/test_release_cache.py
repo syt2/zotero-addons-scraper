@@ -499,3 +499,64 @@ def test_release_exists_distinguishes_404_from_other_responses(requests_mock):
     requests_mock.get(url, status_code=500)
 
     assert client.release_exists("owner", "repo", "deleted") is None
+
+
+@pytest.mark.parametrize(
+    ("min_ver", "max_ver", "target", "expected"),
+    [
+        # Sentinel min versions (X.9 / X.9.9 / X.99 / X.99.99 / X.999) exclude Zotero X
+        ("10.99.99", "11.99.99", "10", False),
+        ("10.99.99", "11.99.99", "11", True),
+        ("10.99", "11.*", "10", False),
+        ("10.99", "11.*", "11", True),
+        ("10.9.9", "11.9.9", "10", False),
+        ("10.9.9", "11.9.9", "11", True),
+        ("10.9", "11.*", "10", False),
+        ("10.9", "11.*", "11", True),
+        ("10.999", "11.*", "10", False),
+        ("10.999", "11.*", "11", True),
+        ("8.9.9", "9.*", "8", False),
+        ("8.9.9", "9.*", "9", True),
+        ("7.9.9", "10.9.9", "7", False),
+        ("7.9.9", "10.9.9", "8", True),
+        ("7.9.9", "10.9.9", "10", True),
+        ("7.9.9", "10.9.9", "11", False),
+        # Real Zotero 10 min versions remain compatible
+        ("10.0", "10.*", "10", True),
+        ("10.0.10", "10.9.9", "10", True),
+        ("10.8", "10.*", "10", True),
+    ],
+)
+def test_is_compatible_with_excludes_sentinel_min_versions(
+    min_ver, max_ver, target, expected
+):
+    """Sentinel min versions like X.9 and X.99.99 target X+1, not Zotero X."""
+    release = CachedRelease(
+        tag="v1.0.0",
+        published_at="2026-11-13T14:35:43Z",
+        xpi_asset_id=1,
+        xpi_name="addon.xpi",
+        xpi_download_url="https://example.com/addon.xpi",
+        addon_id="addon@example.com",
+        addon_version="1.0.0",
+        min_zotero_version=min_ver,
+        max_zotero_version=max_ver,
+    )
+
+    assert release.is_compatible_with(target) is expected
+
+
+def test_best_release_skips_next_major_sentinel_min_version_for_zotero_10():
+    """Zotero 10 picks the 10-compatible build over a 10.99.99-11.99.99 build."""
+    v248 = make_release("v2.4.8", "2.4.8", "2026-10-03T11:50:39Z")
+    v248.min_zotero_version = "7.9.9"
+    v248.max_zotero_version = "10.9.9"
+
+    v250_beta2 = make_release("v2.5.0-beta.2", "2.5.0-beta.2", "2026-11-13T14:35:43Z")
+    v250_beta2.min_zotero_version = "10.99.99"
+    v250_beta2.max_zotero_version = "11.99.99"
+
+    cache = RepoCache(checked_releases=[v248, v250_beta2])
+
+    assert cache.get_best_release_for_zotero("10").tag == "v2.4.8"
+    assert cache.get_best_release_for_zotero("11").tag == "v2.5.0-beta.2"
