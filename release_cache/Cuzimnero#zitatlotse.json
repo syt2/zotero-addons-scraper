@@ -1,0 +1,103 @@
+{
+  "enrichment": {
+    "zh": "Zitatlotse是Zotero插件，提供语义PDF搜索、AI聊天、正反证据审查、引用保存等功能，支持多种AI模型。",
+    "en": "Zitatlotse is a Zotero add-on for semantic PDF search and AI chat. It provides local and multilingual AI search, pro/contra evidence review with source references, PDF jumps and passage highlighting, saved quotations and notes, library filters, and a relevance chart. Supports OpenAI, Anthropic, DeepSeek, or local Ollama models.",
+    "tags": [
+      "ai",
+      "reader"
+    ],
+    "major": 0
+  },
+  "last_checked": "2026-12-09T02:45:53.529277+00:00",
+  "checked_releases": [
+    {
+      "tag": "v0.33.1",
+      "published_at": "2026-12-07T18:18:12Z",
+      "xpi_asset_id": 846821233,
+      "xpi_name": "Zitatlotse-0.33.1.xpi",
+      "xpi_download_url": "https://github.com/Cuzimnero/zitatlotse/releases/download/v0.33.1/Zitatlotse-0.33.1.xpi",
+      "addon_id": "quote-search@local.example",
+      "addon_name": "Zitatlotse",
+      "addon_version": "0.33.1",
+      "addon_description": "Lokale semantische Suche nach Zitaten in Zotero-PDFs",
+      "min_zotero_version": "10.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://raw.githubusercontent.com/Cuzimnero/zitatlotse/main/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.32.0",
+      "published_at": "2026-11-18T00:47:43Z",
+      "xpi_asset_id": 761266057,
+      "xpi_name": "Zitatlotse-0.32.0.xpi",
+      "xpi_download_url": "https://github.com/Cuzimnero/zitatlotse/releases/download/v0.32.0/Zitatlotse-0.32.0.xpi",
+      "addon_id": "quote-search@local.example",
+      "addon_name": "Zitatlotse",
+      "addon_version": "0.32.0",
+      "addon_description": "Lokale semantische Suche nach Zitaten in Zotero-PDFs",
+      "min_zotero_version": "10.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://raw.githubusercontent.com/Cuzimnero/zitatlotse/main/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.30.0",
+      "published_at": "2026-10-31T15:12:59Z",
+      "xpi_asset_id": 695696448,
+      "xpi_name": "Zitatlotse-0.30.0.xpi",
+      "xpi_download_url": "https://github.com/Cuzimnero/zitatlotse/releases/download/v0.30.0/Zitatlotse-0.30.0.xpi",
+      "addon_id": "quote-search@local.example",
+      "addon_name": "Zitatlotse",
+      "addon_version": "0.30.0",
+      "addon_description": "Lokale semantische Suche nach Zitaten in Zotero-PDFs",
+      "min_zotero_version": "10.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://raw.githubusercontent.com/Cuzimnero/zitatlotse/main/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.29.0",
+      "published_at": "2026-10-15T21:04:09Z",
+      "xpi_asset_id": 645163011,
+      "xpi_name": "Zitatlotse-0.29.0.xpi",
+      "xpi_download_url": "https://github.com/Cuzimnero/zitatlotse/releases/download/v0.29.0/Zitatlotse-0.29.0.xpi",
+      "addon_id": "quote-search@local.example",
+      "addon_name": "Zitatlotse",
+      "addon_version": "0.29.0",
+      "addon_description": "Lokale semantische Suche nach Zitaten in Zotero-PDFs",
+      "min_zotero_version": "10.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://raw.githubusercontent.com/Cuzimnero/zitatlotse/main/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.27.1",
+      "published_at": "2026-10-14T12:24:34Z",
+      "xpi_asset_id": 640307466,
+      "xpi_name": "Zitatlotse-0.27.1.xpi",
+      "xpi_download_url": "https://github.com/Cuzimnero/zitatlotse/releases/download/v0.27.1/Zitatlotse-0.27.1.xpi",
+      "addon_id": "quote-search@local.example",
+      "addon_name": "Zitatlotse",
+      "addon_version": "0.27.1",
+      "addon_description": "Lokale semantische Suche nach Zitaten in Zotero-PDFs",
+      "min_zotero_version": "10.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://raw.githubusercontent.com/Cuzimnero/zitatlotse/main/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.27.0",
+      "published_at": "2026-10-09T15:56:35Z",
+      "xpi_asset_id": 625503970,
+      "xpi_name": "Zitatlotse-0.27.0.xpi",
+      "xpi_download_url": "https://github.com/Cuzimnero/zitatlotse/releases/download/v0.27.0/Zitatlotse-0.27.0.xpi",
+      "addon_id": "quote-search@local.example",
+      "addon_name": "Zitatlotse",
+      "addon_version": "0.27.0",
+      "addon_description": "Lokale semantische Suche nach Zitaten in Zotero-PDFs",
+      "min_zotero_version": "10.0",
+      "max_zotero_version": "10.0.*",
+      "parse_success": true
+    }
+  ]
+}

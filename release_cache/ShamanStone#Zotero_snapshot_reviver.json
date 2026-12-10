@@ -1,0 +1,29 @@
+{
+  "enrichment": {
+    "zh": "右键点击网页快照，通过Crossref（PubMed备用）查找元数据，将其转换为期刊文章，填充空字段并重新挂载快照。",
+    "en": "Right-click a webpage snapshot to revive it into a Journal Article with metadata from Crossref (PubMed fallback). Fills empty fields, converts type, and re-parents snapshots. Preferences for auto mode, overwrite, and match strictness.",
+    "tags": [
+      "metadata",
+      "utility"
+    ],
+    "major": 1
+  },
+  "last_checked": "2026-08-04T08:40:25.742080+00:00",
+  "checked_releases": [
+    {
+      "tag": "v1.0.1",
+      "published_at": "2026-08-04T05:26:29Z",
+      "xpi_asset_id": 500932628,
+      "xpi_name": "snapshot-reviver-1.0.1.xpi",
+      "xpi_download_url": "https://github.com/ShamanStone/Zotero_snapshot_reviver/releases/download/v1.0.1/snapshot-reviver-1.0.1.xpi",
+      "addon_id": "snapshot-reviver@ying.local",
+      "addon_name": "Snapshot Reviver",
+      "addon_version": "1.0.1",
+      "addon_description": "Right-click a webpage snapshot and revive it into a proper Journal Article by looking up metadata from Crossref (with PubMed fallback).",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "9.*",
+      "update_url": "https://example.com/updates.json",
+      "parse_success": true
+    }
+  ]
+}
