@@ -8,7 +8,12 @@ from zotero_scraper.cache.release_cache import CachedRelease, ReleaseCache
 from zotero_scraper.config.settings import ScraperConfig
 from zotero_scraper.exceptions import RateLimitError
 from zotero_scraper.models.addon import AddonRelease
-from zotero_scraper.models.enrichment import Enrichment
+from zotero_scraper.models.enrichment import (
+    EN_CHECK_MAX,
+    ZH_CHECK_MAX,
+    ZH_CHECK_MIN,
+    Enrichment,
+)
 from zotero_scraper.services.cache_scraper import CacheScraper
 from zotero_scraper.services.enrichment import latest_addon_major
 
@@ -75,7 +80,7 @@ def test_incremental_catalog(tmp_path, requests_mock, monkeypatch):
         "https://model.test/v1/chat/completions",
         [
             {"json": completion(FIRST)},
-            {"json": completion({**SECOND, "en": "x" * 161})},
+            {"json": completion({**SECOND, "en": "x" * (EN_CHECK_MAX + 1)})},
             {"json": completion(SECOND)},
         ],
     )
@@ -128,10 +133,10 @@ def test_incremental_catalog(tmp_path, requests_mock, monkeypatch):
 @pytest.mark.parametrize(
     "changes",
     [
-        {"zh": "字" * 9},
-        {"zh": "字" * 41},
+        {"zh": "字" * (ZH_CHECK_MIN - 1)},
+        {"zh": "字" * (ZH_CHECK_MAX + 1)},
         {"en": "  "},
-        {"en": "a" * 161},
+        {"en": "a" * (EN_CHECK_MAX + 1)},
         {"tags": ["new"]},
         {"tags": []},
         {"tags": ["notes", "notes"]},
@@ -143,9 +148,9 @@ def test_reject_invalid_generation(changes):
         Enrichment.parse({**FIRST, **changes}, 1)
 
 
-@pytest.mark.parametrize("length", [10, 40])
+@pytest.mark.parametrize("length", [ZH_CHECK_MIN, 80, ZH_CHECK_MAX])
 def test_summary_length_limits_inclusive(length):
-    data = {**FIRST, "zh": "字" * length, "en": "a" * 160}
+    data = {**FIRST, "zh": "字" * length, "en": "a" * EN_CHECK_MAX}
     result = Enrichment.parse(data, 0)
     assert result.zh == data["zh"] and result.en == data["en"]
 

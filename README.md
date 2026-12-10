@@ -24,8 +24,8 @@ including the following steps:
 
 ### Generated descriptions and tags
 
-Catalog entries can include `aiSummary.zh` (10–40 characters) and `aiSummary.en`
-(up to 160 characters). The original `description` is unchanged. Summaries and
+Catalog entries can include `aiSummary.zh` (target 10–80 characters, validated up
+to 240) and `aiSummary.en` (target up to 500 characters, validated up to 1500). The original `description` is unchanged. Summaries and
 1–2 suggested tags are generated together from the XPI description, GitHub
 repository description and a README excerpt. Manual tags take precedence; an
 empty add-on file is enough to get automatic tags. The scraper never rewrites

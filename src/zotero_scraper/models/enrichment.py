@@ -5,6 +5,14 @@ from typing import Any
 
 from ..config.tags import MAX_ADDON_TAGS, VALID_ADDON_TAGS, normalize_tags
 
+ZH_TARGET_MIN = 10
+ZH_TARGET_MAX = 80
+EN_TARGET_MAX = 500
+
+ZH_CHECK_MIN = 2
+ZH_CHECK_MAX = ZH_TARGET_MAX * 3
+EN_CHECK_MAX = EN_TARGET_MAX * 3
+
 
 @dataclass(frozen=True)
 class Enrichment:
@@ -16,10 +24,17 @@ class Enrichment:
     @classmethod
     def parse(cls, data: dict[str, Any], major: int | None) -> "Enrichment":
         zh, en, tags = data.get("zh"), data.get("en"), data.get("tags")
-        if not isinstance(zh, str) or not 10 <= len(zh.strip()) <= 40:
-            raise ValueError("Expected a Chinese summary of 10–40 characters")
-        if not isinstance(en, str) or not 1 <= len(en.strip()) <= 160:
-            raise ValueError("Expected an English summary of at most 160 characters")
+        if (
+            not isinstance(zh, str)
+            or not ZH_CHECK_MIN <= len(zh.strip()) <= ZH_CHECK_MAX
+        ):
+            raise ValueError(
+                f"Expected a Chinese summary of {ZH_CHECK_MIN}–{ZH_CHECK_MAX} chars"
+            )
+        if not isinstance(en, str) or not 1 <= len(en.strip()) <= EN_CHECK_MAX:
+            raise ValueError(
+                f"Expected an English summary of at most {EN_CHECK_MAX} characters"
+            )
         if (
             not isinstance(tags, list)
             or not 1 <= len(tags) <= MAX_ADDON_TAGS
