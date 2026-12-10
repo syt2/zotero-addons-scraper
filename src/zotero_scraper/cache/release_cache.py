@@ -76,22 +76,19 @@ class CachedRelease:
         min_ver = self.min_zotero_version.replace("*", "0")
         max_ver = (self.max_zotero_version or "999").replace("*", "999")
 
-        # Target Zotero version range: [X.0, X.999]
+        # Target Zotero version range: [X.0, X.9)
+        # Authors use sentinel min versions like X.9, X.9.9, X.99.99, or X.999
+        # to target (X+1) beta/release builds while excluding Zotero X.
         target_min = f"{zotero_version}.0"
-        target_max = f"{zotero_version}.999"
+        target_max = f"{zotero_version}.9"
         if zotero_version == "6":
-            target_min = f"{zotero_version}.0"
             target_max = f"{zotero_version}.2"
         elif zotero_version == "7":
-            target_min = f"{zotero_version}.0"
             target_max = f"{zotero_version}.8"
-        elif zotero_version == "8":
-            target_min = f"{zotero_version}.0"
-            target_max = f"{zotero_version}.999"
 
         # Check if there's overlap between [min_ver, max_ver] and [target_min, target_max]
         # Overlap exists if: min_ver < target_max AND max_ver > target_min
-        # Use strict comparison to exclude edge cases like min=6.999 for Zotero 6
+        # Use strict comparison to exclude sentinel min versions (X.9, X.99.99, X.999)
         return (
             compare_versions(min_ver, target_max) < 0
             and compare_versions(max_ver, target_min) > 0
