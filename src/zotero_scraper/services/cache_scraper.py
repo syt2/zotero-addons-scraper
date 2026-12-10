@@ -8,8 +8,10 @@ from typing import Any, Optional
 from ..cache.release_cache import CachedRelease, ReleaseCache
 from ..clients.github import GitHubClient
 from ..config.settings import ScraperConfig
+from ..exceptions import RateLimitError
 from ..models.addon import AddonInfo, AddonRelease, Author, XpiDownloadUrls
 from ..utils.logging import get_logger
+from .enrichment import CatalogEnricher
 from .fallback import FallbackService
 from .publisher import PublisherService
 from .version_outputs import (
@@ -51,6 +53,7 @@ class CacheScraper:
         self.version_output_files: dict[str, Path] = {}
         self.github = GitHubClient(config.github)
         self.fallback = FallbackService()
+        self.enricher = CatalogEnricher()
         self.publisher = PublisherService(self.github, config.github)
         self._release_existence: dict[tuple[str, str], Optional[bool]] = {}
 
@@ -61,6 +64,7 @@ class CacheScraper:
             List of addon info dictionaries.
         """
         self._release_existence.clear()
+        self.enricher.reset()
         repos = self._load_repos_from_input()
         logger.info(f"Generating addon info for {len(repos)} repositories")
 
@@ -76,6 +80,9 @@ class CacheScraper:
                 try:
                     if result := future.result():
                         addon_infos.append(result)
+                except RateLimitError:
+                    executor.shutdown(wait=False, cancel_futures=True)
+                    raise
                 except Exception as e:
                     logger.error(f"Failed to process {repo}: {e}")
 
@@ -209,6 +216,7 @@ class CacheScraper:
         if first_release.description and not addon_info.description:
             addon_info.description = first_release.description
 
+        self.enricher.apply(addon_info, self.cache, self.github)
         return addon_info
 
     def _get_available_release(

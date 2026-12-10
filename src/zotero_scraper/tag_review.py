@@ -5,11 +5,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from .clients.ai import JsonChatClient
 from .config.tags import ADDON_TAGS, MAX_ADDON_TAGS, VALID_ADDON_TAGS, normalize_tags
 from .utils.logging import get_logger, setup_logging
 
@@ -299,19 +299,8 @@ class OpenAICompatibleTagSuggester:
         model: str,
         readme_limit: int,
     ) -> None:
-        self.base_url = base_url.rstrip("/")
-        self.api_key = api_key
-        self.model = model
+        self.client = JsonChatClient(base_url, api_key, model)
         self.readme_limit = readme_limit
-        import requests
-
-        self.session = requests.Session()
-
-    @property
-    def endpoint(self) -> str:
-        if self.base_url.endswith("/chat/completions"):
-            return self.base_url
-        return f"{self.base_url}/chat/completions"
 
     def suggest(
         self,
@@ -331,38 +320,12 @@ class OpenAICompatibleTagSuggester:
                 error="missing README",
             )
 
-        payload = {
-            "model": self.model,
-            "temperature": 0,
-            "messages": [
-                {
-                    "role": "system",
-                    "content": (
-                        "You classify Zotero add-ons. Return only strict JSON "
-                        "with keys: tags, confidence, reason. The tags array must "
-                        f"contain at most {MAX_ADDON_TAGS} values and every value "
-                        "must be selected from the allowed tag list."
-                    ),
-                },
-                {
-                    "role": "user",
-                    "content": self._build_prompt(repo, current_tags, readme),
-                },
-            ],
-        }
-        response = self.session.post(
-            self.endpoint,
-            headers={
-                "Authorization": f"Bearer {self.api_key}",
-                "Content-Type": "application/json",
-            },
-            json=payload,
-            timeout=60,
+        parsed = self.client.complete(
+            "You classify Zotero add-ons. Return only strict JSON with keys: "
+            "tags, confidence, reason. The tags array must contain at most "
+            f"{MAX_ADDON_TAGS} values, all selected from the allowed tag list.",
+            self._build_prompt(repo, current_tags, readme),
         )
-        response.raise_for_status()
-        data = response.json()
-        content = data["choices"][0]["message"]["content"]
-        parsed = _parse_json_object(content)
         tags = parsed.get("tags", [])
         if not isinstance(tags, list) or not all(isinstance(tag, str) for tag in tags):
             raise ValueError("Model response field 'tags' must be a string array")
@@ -404,22 +367,6 @@ class OpenAICompatibleTagSuggester:
             "README:\n"
             f"{readme[: self.readme_limit]}"
         )
-
-
-def _parse_json_object(text: str) -> dict[str, Any]:
-    """Parse a JSON object, tolerating markdown fences around model output."""
-    stripped = text.strip()
-    if stripped.startswith("```"):
-        stripped = re.sub(r"^```(?:json)?\s*", "", stripped)
-        stripped = re.sub(r"\s*```$", "", stripped)
-    start = stripped.find("{")
-    end = stripped.rfind("}")
-    if start == -1 or end == -1 or end < start:
-        raise ValueError("Model response did not contain a JSON object")
-    parsed = json.loads(stripped[start : end + 1])
-    if not isinstance(parsed, dict):
-        raise ValueError("Model response JSON must be an object")
-    return parsed
 
 
 def _table_cell(text: str) -> str:

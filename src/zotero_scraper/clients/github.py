@@ -7,7 +7,7 @@ from typing import Any, Optional
 
 from ..config.constants import GitHubAPI
 from ..config.settings import GitHubConfig
-from ..exceptions import GitHubError
+from ..exceptions import RateLimitError
 from ..utils.logging import get_logger
 from .base import BaseHTTPClient
 
@@ -97,6 +97,8 @@ class GitHubClient(BaseHTTPClient):
                 html_url=data.get("html_url", ""),
                 avatar_url=data.get("avatar_url"),
             )
+        except RateLimitError:
+            raise
         except Exception as e:
             logger.warning(f"Failed to get user {username}: {e}")
             return None
@@ -119,9 +121,21 @@ class GitHubClient(BaseHTTPClient):
                 description=data.get("description"),
                 stargazers_count=data.get("stargazers_count", 0),
             )
+        except RateLimitError:
+            raise
         except Exception as e:
             logger.warning(f"Failed to get repo {owner}/{repo}: {e}")
             return None
+
+    def get_readme_excerpt(self, owner: str, repo: str, limit: int = 12000) -> str:
+        response = self.get(
+            f"{GitHubAPI.repo(owner, repo)}/readme",
+            headers={**self._headers, "Accept": "application/vnd.github.raw"},
+            allowed_status_codes={404},
+        )
+        return "" if response.status_code == 404 else response.content.decode(
+            "utf-8", errors="replace"
+        )[:limit]
 
     def get_releases(
         self, owner: str, repo: str, per_page: int = 100
@@ -174,6 +188,8 @@ class GitHubClient(BaseHTTPClient):
                     return None
                 releases.append(release)
             return releases
+        except RateLimitError:
+            raise
         except Exception as e:
             logger.warning(f"Failed to get releases for {owner}/{repo}: {e}")
             return None
@@ -192,6 +208,8 @@ class GitHubClient(BaseHTTPClient):
                 allowed_status_codes={404},
             )
             return response.status_code != 404
+        except RateLimitError:
+            raise
         except Exception as e:
             logger.warning(f"Failed to check release {owner}/{repo}@{tag}: {e}")
             return None

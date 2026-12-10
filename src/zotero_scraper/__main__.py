@@ -3,12 +3,28 @@
 import argparse
 import sys
 from pathlib import Path
+from typing import Any
 
 from .cache.release_cache import ReleaseCache
 from .config.settings import ScraperConfig
+from .exceptions import RateLimitError
 from .services.cache_builder import ReleaseCacheBuilder
 from .services.cache_scraper import CacheScraper
 from .utils.logging import setup_logging
+
+
+def _has_github_capacity(client: Any, phase: str, logger: Any) -> bool:
+    """Require a readable, positive GitHub API budget before continuing."""
+    rate = client.get_rate_limit()
+    remaining = rate.get("remaining") if isinstance(rate, dict) else None
+    if not isinstance(remaining, int) or remaining <= 0:
+        logger.error(
+            "Cannot continue during %s because the GitHub API rate limit "
+            "is unavailable or exhausted.",
+            phase,
+        )
+        return False
+    return True
 
 
 def parse_args() -> argparse.Namespace:
@@ -159,48 +175,59 @@ def main() -> int:
     release_cache_dir = Path(args.release_cache_dir)
     release_cache = ReleaseCache(release_cache_dir)
 
-    # Step 1: Build/update cache (unless skipped)
-    if not args.skip_build_cache:
-        logger.info("Step 1: Building/updating release cache...")
+    try:
+        # Step 1: Build/update cache (unless skipped)
+        if not args.skip_build_cache:
+            logger.info("Step 1: Building/updating release cache...")
 
-        builder = ReleaseCacheBuilder(config, release_cache)
+            builder = ReleaseCacheBuilder(config, release_cache)
 
-        if config.github.token:
-            builder.github.get_rate_limit()
+            if config.github.token and not _has_github_capacity(
+                builder.github, "cache build", logger
+            ):
+                return 1
 
-        if args.parallel:
-            stats = builder.build_cache_parallel(
-                full_rebuild=args.full_rebuild,
-                max_workers=args.max_workers,
-            )
+            if args.parallel:
+                stats = builder.build_cache_parallel(
+                    full_rebuild=args.full_rebuild,
+                    max_workers=args.max_workers,
+                )
+            else:
+                stats = builder.build_cache(
+                    full_rebuild=args.full_rebuild,
+                )
+
+            logger.info(f"Cache build stats: {stats}")
+
+            if args.build_cache_only:
+                logger.info("Done! (build-cache-only mode)")
+                return 0
         else:
-            stats = builder.build_cache(
-                full_rebuild=args.full_rebuild,
-            )
+            if not release_cache_dir.exists():
+                logger.error(
+                    f"Release cache directory not found: {release_cache_dir}. "
+                    "Cannot use --skip-build-cache without existing cache."
+                )
+                return 1
+            logger.info("Step 1: Skipped (using existing cache)")
 
-        logger.info(f"Cache build stats: {stats}")
+        # Step 2: Generate addon_infos.json from cache
+        logger.info("Step 2: Generating addon_infos.json from cache...")
 
-        if args.build_cache_only:
-            logger.info("Done! (build-cache-only mode)")
-            return 0
-    else:
-        if not release_cache_dir.exists():
-            logger.error(
-                f"Release cache directory not found: {release_cache_dir}. "
-                "Cannot use --skip-build-cache without existing cache."
-            )
+        scraper = CacheScraper(config, release_cache)
+
+        if config.github.token and not _has_github_capacity(
+            scraper.github, "catalog generation", logger
+        ):
             return 1
-        logger.info("Step 1: Skipped (using existing cache)")
 
-    # Step 2: Generate addon_infos.json from cache
-    logger.info("Step 2: Generating addon_infos.json from cache...")
-
-    scraper = CacheScraper(config, release_cache)
-
-    if config.github.token:
-        scraper.github.get_rate_limit()
-
-    addon_infos = scraper.scrape_all()
+        addon_infos = scraper.scrape_all()
+    except RateLimitError as exc:
+        logger.error(
+            "GitHub API rate limit exceeded (%s); keeping previous published catalog.",
+            exc,
+        )
+        return 1
     logger.info(f"Generated info for {len(addon_infos)} addons")
 
     # Step 3: Publish to GitHub release (if requested)

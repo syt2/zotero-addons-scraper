@@ -4,8 +4,10 @@ import json
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
+from threading import RLock
 from typing import Any, Optional
 
+from ..models.enrichment import Enrichment
 from ..utils.logging import get_logger
 
 logger = get_logger("cache.release_cache")
@@ -101,10 +103,12 @@ class RepoCache:
 
     last_checked: str = ""
     checked_releases: list[CachedRelease] = field(default_factory=list)
+    enrichment: Enrichment | None = None
 
     def to_dict(self) -> dict[str, Any]:
         """Convert to dictionary."""
         return {
+            **({"enrichment": asdict(self.enrichment)} if self.enrichment else {}),
             "last_checked": self.last_checked,
             "checked_releases": [r.to_dict() for r in self.checked_releases],
         }
@@ -116,7 +120,15 @@ class RepoCache:
             CachedRelease.from_dict(r)
             for r in data.get("checked_releases", [])
         ]
+        enrichment = None
+        raw = data.get("enrichment")
+        if isinstance(raw, dict):
+            try:
+                enrichment = Enrichment.parse(raw, raw.get("major"))
+            except ValueError:
+                logger.warning("Ignoring invalid cached AI metadata")
         return cls(
+            enrichment=enrichment,
             last_checked=data.get("last_checked", ""),
             checked_releases=releases,
         )
@@ -250,6 +262,7 @@ class ReleaseCache:
             cache_dir: Directory to store cache files.
         """
         self.cache_dir = cache_dir
+        self._lock = RLock()
         self._cache: dict[str, RepoCache] = {}
         self._dirty: set[str] = set()  # Track which repos need saving
         self._observed_release_tags: dict[str, set[str]] = {}
@@ -308,10 +321,12 @@ class ReleaseCache:
 
     def save(self) -> None:
         """Save all dirty (modified) repos."""
-        saved_count = 0
-        for repo in list(self._dirty):
-            self._save_repo(repo)
-            saved_count += 1
+        with self._lock:
+            dirty_repos = list(self._dirty)
+            saved_count = 0
+            for repo in dirty_repos:
+                self._save_repo(repo)
+                saved_count += 1
 
         if saved_count > 0:
             logger.info(f"Saved cache for {saved_count} repos")
@@ -331,9 +346,15 @@ class ReleaseCache:
         Returns:
             RepoCache instance (loads from file or creates empty one).
         """
-        if repo not in self._cache:
-            self._cache[repo] = self._load_repo(repo)
-        return self._cache[repo]
+        with self._lock:
+            if repo not in self._cache:
+                self._cache[repo] = self._load_repo(repo)
+            return self._cache[repo]
+
+    def set_enrichment(self, repo: str, enrichment: Enrichment) -> None:
+        with self._lock:
+            self.get_repo_cache(repo).enrichment = enrichment
+            self._dirty.add(repo)
 
     def update_repo_checked_time(self, repo: str) -> None:
         """Update the last checked time for a repository.
@@ -341,9 +362,10 @@ class ReleaseCache:
         Args:
             repo: Repository in "owner/name" format.
         """
-        cache = self.get_repo_cache(repo)
-        cache.last_checked = datetime.now(UTC).isoformat()
-        self._dirty.add(repo)
+        with self._lock:
+            cache = self.get_repo_cache(repo)
+            cache.last_checked = datetime.now(UTC).isoformat()
+            self._dirty.add(repo)
 
     def get_unchecked_tags(
         self, repo: str, all_tags: list[str]
@@ -368,9 +390,10 @@ class ReleaseCache:
             repo: Repository in "owner/name" format.
             release: CachedRelease instance.
         """
-        cache = self.get_repo_cache(repo)
-        cache.add_release(release)
-        self._dirty.add(repo)
+        with self._lock:
+            cache = self.get_repo_cache(repo)
+            cache.add_release(release)
+            self._dirty.add(repo)
 
     def sync_with_github(
         self, repo: str, current_tags: set[str]
@@ -404,11 +427,12 @@ class ReleaseCache:
 
     def remove_releases(self, repo: str, tags: set[str]) -> list[str]:
         """Remove only releases confirmed deleted by GitHub."""
-        cache = self.get_repo_cache(repo)
-        removed = cache.remove_releases(tags)
-        if removed:
-            self._dirty.add(repo)
-        return removed
+        with self._lock:
+            cache = self.get_repo_cache(repo)
+            removed = cache.remove_releases(tags)
+            if removed:
+                self._dirty.add(repo)
+            return removed
 
     def get_repos(self) -> list[str]:
         """Get all cached repository names from directory."""

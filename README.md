@@ -22,6 +22,28 @@ including the following steps:
   `targetZoteroVersion`, for example `addon_infos_6.json` or
   `addon_infos_13.json`.
 
+### Generated descriptions and tags
+
+Catalog entries can include `aiSummary.zh` (10–40 characters) and `aiSummary.en`
+(up to 160 characters). The original `description` is unchanged. Summaries and
+1–2 suggested tags are generated together from the XPI description, GitHub
+repository description and a README excerpt. Manual tags take precedence; an
+empty add-on file is enough to get automatic tags. The scraper never rewrites
+contributed files.
+
+The scraper reuses the PR tag review secrets `AI_REVIEW_BASE_URL`,
+`AI_REVIEW_API_KEY` and `AI_REVIEW_MODEL`. With no configuration it still
+publishes existing cached results. Each repository's `release_cache` file on
+`publish` stores the validated text, suggested tags and latest published XPI
+major version, **not** the README. A changed latest XPI major (not a Zotero
+version or Git tag change) triggers regeneration. An unrecognized version does
+not invalidate a known major. If generation fails, the scraper keeps the
+previous result or publishes without AI metadata and retries on the next run.
+
+Single-repository errors do not block catalog updates, while GitHub API
+rate-limit exhaustion stops the workflow before publication so partial data
+cannot replace the published catalog.
+
 ## Contributing
 Adding a new add-on entry `{owner}@{repo}` in the [addons](addons) folder.
 

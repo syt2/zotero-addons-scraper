@@ -85,10 +85,12 @@ class BaseHTTPClient(ABC):
             )
 
             # Check for rate limiting
-            if response.status_code == 403:
-                if "rate limit" in response.text.lower():
-                    logger.error(f"Rate limit exceeded for {url}")
-                    raise RateLimitError(f"Rate limit exceeded for {url}")
+            if response.status_code in {403, 429} and (
+                "rate limit" in response.text.lower()
+                or response.headers.get("X-RateLimit-Remaining") == "0"
+            ):
+                logger.error(f"Rate limit exceeded for {url}")
+                raise RateLimitError(f"Rate limit exceeded for {url}")
 
             if (
                 not allowed_status_codes

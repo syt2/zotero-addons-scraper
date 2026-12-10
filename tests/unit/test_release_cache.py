@@ -9,6 +9,7 @@ from zotero_scraper.cache.release_cache import CachedRelease, ReleaseCache, Repo
 from zotero_scraper.clients.github import GitHubClient
 from zotero_scraper.config.constants import GitHubAPI
 from zotero_scraper.config.settings import CacheConfig, GitHubConfig, ScraperConfig
+from zotero_scraper.exceptions import RateLimitError
 from zotero_scraper.services.cache_builder import ReleaseCacheBuilder
 from zotero_scraper.services.cache_scraper import CacheScraper
 
@@ -128,6 +129,31 @@ def test_builder_skips_cached_tag_when_xpi_asset_is_unchanged(temp_dir):
     builder._parse_release.assert_not_called()
     assert result["new_releases"] == 0
     assert result["refreshed_releases"] == 0
+
+
+def test_builder_tolerates_single_repo_release_fetch_failure(temp_dir):
+    """A deleted or inaccessible third-party repo must not fail the whole build."""
+    cache = ReleaseCache(temp_dir / "release_cache")
+    builder = make_builder(temp_dir, cache, None)
+
+    stats = builder.build_cache(repos=["owner/repo"])
+
+    assert stats["repos_processed"] == 1
+    assert stats["repos_failed"] == 0
+
+
+def test_builder_propagates_github_rate_limit_error(temp_dir, requests_mock):
+    """GitHub rate-limit exhaustion must bubble up rather than publish partial data."""
+    cache = ReleaseCache(temp_dir / "release_cache")
+    builder = ReleaseCacheBuilder(make_config(temp_dir), cache)
+    requests_mock.get(
+        GitHubAPI.releases("owner", "repo"),
+        status_code=403,
+        text="API rate limit exceeded",
+    )
+
+    with pytest.raises(RateLimitError):
+        builder.build_cache(repos=["owner/repo"])
 
 
 def test_builder_replaces_cached_tag_when_xpi_asset_is_removed(temp_dir):

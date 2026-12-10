@@ -2,10 +2,10 @@
 
 from pathlib import Path
 
+from zotero_scraper.clients.ai import parse_json_object
 from zotero_scraper.tag_review import (
     AddonConfigEntry,
     AddonTagReviewer,
-    _parse_json_object,
 )
 
 
@@ -91,7 +91,7 @@ def test_review_rejects_too_many_tags(temp_dir):
 
 def test_parse_json_object_allows_fenced_model_output():
     """Model JSON output may be wrapped in a markdown fence."""
-    parsed = _parse_json_object(
+    parsed = parse_json_object(
         '```json\n{"tags": ["ai"], "confidence": "high", "reason": "LLM"}\n```'
     )
 
