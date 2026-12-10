@@ -502,7 +502,7 @@ class ReleaseCacheBuilder:
 
         # Fallback to .xpi extension
         for asset in sorted_assets:
-            if asset.get("name", "").endswith(".xpi"):
+            if asset.get("name", "").lower().endswith(".xpi"):
                 return asset
 
         return None
