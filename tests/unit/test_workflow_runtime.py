@@ -44,3 +44,12 @@ def test_rate_limit_guard_rejects_unavailable_or_exhausted_budget(rate):
     client.get_rate_limit.return_value = rate
 
     assert not _has_github_capacity(client, "test", Mock())
+
+
+def test_main_workflow_queues_concurrent_runs():
+    """Main scraping runs must serialize without cancelling an active publish."""
+    content = (PROJECT_ROOT / ".github/workflows/main.yml").read_text(encoding="utf-8")
+
+    assert "concurrency:" in content
+    assert "group: ${{ github.workflow }}" in content
+    assert "cancel-in-progress: false" in content
