@@ -1,4 +1,5 @@
 addon_infos.json
+addon_infos_*.json
 xpis/
 caches/
 published/

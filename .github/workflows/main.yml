@@ -96,6 +96,9 @@ jobs:
           --create_release True
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        AI_REVIEW_BASE_URL: ${{ secrets.AI_REVIEW_BASE_URL }}
+        AI_REVIEW_API_KEY: ${{ secrets.AI_REVIEW_API_KEY }}
+        AI_REVIEW_MODEL: ${{ secrets.AI_REVIEW_MODEL }}
         PYTHONPATH: src
 
     - name: Copy release_cache to published folder

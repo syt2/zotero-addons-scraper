@@ -1,16 +1,16 @@
 """Service for building and updating release cache."""
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from pathlib import Path
 from typing import Any, Optional
 
 import requests
 
 from ..cache.release_cache import CachedRelease, ReleaseCache
 from ..clients.downloader import XPIDownloader
-from ..clients.github import GitHubClient, ReleaseAsset
+from ..clients.github import GitHubClient
 from ..config.constants import ContentTypes
 from ..config.settings import ScraperConfig
+from ..exceptions import RateLimitError
 from ..parsers.xpi_parser import XPIParser
 from ..utils.logging import get_logger
 from ..utils.version import compare_versions
@@ -83,6 +83,9 @@ class ReleaseCacheBuilder:
                 stats["refreshed_releases"] += result.get(
                     "refreshed_releases", 0
                 )
+            except RateLimitError:
+                self.cache.save()
+                raise
             except Exception as e:
                 logger.error(f"Failed to process {repo}: {e}")
                 stats["repos_failed"] += 1
@@ -160,6 +163,10 @@ class ReleaseCacheBuilder:
                         f"Completed {repo}: {new_count} new, "
                         f"{refreshed_count} refreshed releases"
                     )
+                except RateLimitError:
+                    executor.shutdown(wait=False, cancel_futures=True)
+                    self.cache.save()
+                    raise
                 except Exception as e:
                     logger.error(f"Failed to process {repo}: {e}")
                     stats["repos_failed"] += 1

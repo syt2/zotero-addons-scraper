@@ -157,6 +157,7 @@ class AddonInfo:
     author: Author = field(default_factory=Author)
     tags: list[str] = field(default_factory=list)
     recommended: bool = False
+    ai_summary: dict[str, str] | None = None
 
     @property
     def owner(self) -> Optional[str]:
@@ -194,6 +195,8 @@ class AddonInfo:
                 result["author"] = author_dict
         if self.tags:
             result["tags"] = self.tags
+        if self.ai_summary:
+            result["aiSummary"] = self.ai_summary
         if self.recommended:
             result["recommended"] = True
         return result
@@ -222,5 +225,6 @@ class AddonInfo:
             stars=data.get("stars"),
             author=author,
             tags=data.get("tags", []),
+            ai_summary=data.get("aiSummary"),
             recommended=data.get("recommended", False),
         )

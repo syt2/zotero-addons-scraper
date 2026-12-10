@@ -1,8 +1,11 @@
 """Regression tests for the Python runtime used by GitHub Actions."""
 
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
+
+from zotero_scraper.__main__ import _has_github_capacity
 
 PROJECT_ROOT = Path(__file__).parents[2]
 WORKFLOWS = (
@@ -32,3 +35,12 @@ def test_runtime_dependencies_support_python_315():
     assert "commentjson" not in project
     assert "json5>=0.17.3" in requirements
     assert '"json5>=0.17.3"' in project
+
+
+@pytest.mark.parametrize("rate", [None, {"remaining": 0}])
+def test_rate_limit_guard_rejects_unavailable_or_exhausted_budget(rate):
+    """The CLI must stop before publication without GitHub API capacity."""
+    client = Mock()
+    client.get_rate_limit.return_value = rate
+
+    assert not _has_github_capacity(client, "test", Mock())
