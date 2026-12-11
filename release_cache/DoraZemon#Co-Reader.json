@@ -1,0 +1,59 @@
+{
+  "enrichment": {
+    "zh": "Zotero AI PDF伴读插件，支持划词引用、截图、AI自主查阅PDF、大头针锚定、上下文预算控制及笔记导出。",
+    "en": "Provides AI-powered co-reading in Zotero's PDF reader: select text to quote, capture screenshots, AI searches and reads PDF pages, pin anchors for bidirectional jumps, context budget control, and save answers as Zotero notes.",
+    "tags": [
+      "ai",
+      "reader"
+    ],
+    "major": 0
+  },
+  "last_checked": "2026-12-09T02:43:07.622537+00:00",
+  "checked_releases": [
+    {
+      "tag": "v0.1.6",
+      "published_at": "2026-12-08T07:29:52Z",
+      "xpi_asset_id": 849301629,
+      "xpi_name": "co-reader.xpi",
+      "xpi_download_url": "https://github.com/DoraZemon/Co-Reader/releases/download/v0.1.6/co-reader.xpi",
+      "addon_id": "co-reader@dorazemon.github.io",
+      "addon_name": "Co-Reader",
+      "addon_version": "0.1.6",
+      "addon_description": "AI PDF co-reading assistant for Zotero with agentic PDF tools, context budget control, and pin anchoring",
+      "min_zotero_version": "8.0",
+      "max_zotero_version": "10.*",
+      "update_url": "https://github.com/DoraZemon/Co-Reader/releases/latest/download/update.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.1.5",
+      "published_at": "2026-12-08T06:40:30Z",
+      "xpi_asset_id": 849135311,
+      "xpi_name": "co-reader.xpi",
+      "xpi_download_url": "https://github.com/DoraZemon/Co-Reader/releases/download/v0.1.5/co-reader.xpi",
+      "addon_id": "co-reader@zotero.local",
+      "addon_name": "Co-Reader",
+      "addon_version": "0.1.5",
+      "addon_description": "AI PDF co-reading assistant for Zotero with agentic PDF tools, context budget control, and pin anchoring",
+      "min_zotero_version": "8.0",
+      "max_zotero_version": "10.*",
+      "update_url": "https://github.com/DoraZemon/Co-Reader/releases/latest/download/update.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.1.4",
+      "published_at": "2026-12-07T07:44:54Z",
+      "xpi_asset_id": 844457743,
+      "xpi_name": "co-reader.xpi",
+      "xpi_download_url": "https://github.com/DoraZemon/Co-Reader/releases/download/v0.1.4/co-reader.xpi",
+      "addon_id": "co-reader@zotero.local",
+      "addon_name": "Co-Reader",
+      "addon_version": "0.1.4",
+      "addon_description": "AI PDF co-reading assistant for Zotero with agentic PDF tools, context budget control, and pin anchoring",
+      "min_zotero_version": "8.0",
+      "max_zotero_version": "10.*",
+      "update_url": "https://github.com/DoraZemon/Co-Reader/releases/latest/download/update.json",
+      "parse_success": true
+    }
+  ]
+}

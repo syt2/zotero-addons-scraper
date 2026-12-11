@@ -1,0 +1,29 @@
+{
+  "enrichment": {
+    "zh": "Zotero PDF阅读器内的中英学术互译插件，支持选中翻译、截图翻译、发音、查词和论文总结，模型本地运行。",
+    "en": "InkBridge is a Zotero plugin for Chinese-English academic translation within the PDF reader. It offers selection translation, screenshot translation with formula support, pronunciation, dictionary lookup, and paper summarization. All models run locally on your own computer or server, with no online services invoked.",
+    "tags": [
+      "ai",
+      "reader"
+    ],
+    "major": 1
+  },
+  "last_checked": "2026-12-10T12:49:43.332612+00:00",
+  "checked_releases": [
+    {
+      "tag": "v1.1.1",
+      "published_at": "2026-10-04T03:48:38Z",
+      "xpi_asset_id": 858836423,
+      "xpi_name": "inkbridge.xpi",
+      "xpi_download_url": "https://github.com/MaiZiPiaoPiao/InkBridge/releases/download/v1.1.1/inkbridge.xpi",
+      "addon_id": "inkbridge@maipeng.com",
+      "addon_name": "墨桥·InkBridge",
+      "addon_version": "1.1.1",
+      "addon_description": "Zotero PDF 阅读器内的中英学术互译：选词查词、含公式的截图翻译与朗读，模型全部在本地运行。",
+      "min_zotero_version": "7.9.9",
+      "max_zotero_version": "10.*",
+      "update_url": "https://github.com/MaiZiPiaoPiao/InkBridge/releases/latest/download/update.json",
+      "parse_success": true
+    }
+  ]
+}
