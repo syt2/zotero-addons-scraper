@@ -1,0 +1,29 @@
+{
+  "enrichment": {
+    "zh": "提供文献元数据更新、影响因子与分区、引用次数、学术不端检测、标题摘要翻译及AI摘要等功能。",
+    "en": "Provides metadata enrichment, impact factor and quartile info, citation counts, academic misconduct detection, title/abstract translation, and AI summaries.",
+    "tags": [
+      "ai",
+      "metadata"
+    ],
+    "major": 3
+  },
+  "last_checked": "2026-11-22T12:44:38.072607+00:00",
+  "checked_releases": [
+    {
+      "tag": "latest",
+      "published_at": "2026-08-05T13:22:52Z",
+      "xpi_asset_id": 778751484,
+      "xpi_name": "onescholar.xpi",
+      "xpi_download_url": "https://github.com/scigreat/zotbox/releases/download/latest/onescholar.xpi",
+      "addon_id": "zotbox@scigreat.com",
+      "addon_name": "OneScholar",
+      "addon_version": "3.2.0",
+      "addon_description": "Make Zotero Better and Better",
+      "min_zotero_version": "6.999",
+      "max_zotero_version": "11.*",
+      "update_url": "https://gitee.com/scigreat/zotbox/raw/master/update.json",
+      "parse_success": true
+    }
+  ]
+}

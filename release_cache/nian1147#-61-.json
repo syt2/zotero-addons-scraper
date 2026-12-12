@@ -1,0 +1,29 @@
+{
+  "enrichment": {
+    "zh": "Zotero 翻译插件，支持 PDF、EPub、网页、元数据、注释和笔记的翻译，集成 20+ 翻译服务。",
+    "en": "Translate PDF, EPub, webpage, metadata, annotations, and notes in Zotero. Supports 20+ translation services including Google, DeepL, and AI models. Features include selection translation, annotation translation, dictionary, sentence-by-sentence translation, and standalone window.",
+    "tags": [
+      "reader",
+      "utility"
+    ],
+    "major": 1
+  },
+  "last_checked": "2026-08-05T23:26:22.789787+00:00",
+  "checked_releases": [
+    {
+      "tag": "1.0.0",
+      "published_at": "2026-08-05T16:48:57Z",
+      "xpi_asset_id": 502861905,
+      "xpi_name": "-61.xpi",
+      "xpi_download_url": "https://github.com/nian1147/-61-/releases/download/1.0.0/-61.xpi",
+      "addon_id": "medicaltranslate@medtranslate.com",
+      "addon_name": "小61",
+      "addon_version": "1.0.0",
+      "addon_description": "AI-powered medical literature translation for Zotero. Supports multiple AI models with medical-specific prompts, abbreviation scanning, and glossary post-processing.",
+      "min_zotero_version": "7.9.9",
+      "max_zotero_version": "10.9.9",
+      "update_url": "https://github.com/nian1147/medical-translate-for-zotero/releases/download/release/update.json",
+      "parse_success": true
+    }
+  ]
+}
