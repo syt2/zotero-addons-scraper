@@ -1,0 +1,28 @@
+{
+  "enrichment": {
+    "zh": "在 Zotero 中离线翻译英文 PDF，生成保留原版式的中文 PDF 附件。",
+    "en": "Offline translation of English PDFs in Zotero, producing Chinese PDF attachments with original layout preserved.",
+    "tags": [
+      "attachment",
+      "utility"
+    ],
+    "major": 3
+  },
+  "last_checked": "2026-12-12T06:52:12.008968+00:00",
+  "checked_releases": [
+    {
+      "tag": "v3.0.3",
+      "published_at": "2026-12-11T12:33:19Z",
+      "xpi_asset_id": 865312736,
+      "xpi_name": "paper-zh-offline-3.0.3.xpi",
+      "xpi_download_url": "https://github.com/When-zh/zotero-paper-offline-zh/releases/download/v3.0.3/paper-zh-offline-3.0.3.xpi",
+      "addon_id": "paper-zh-quality@local.codex",
+      "addon_name": "论文离线译 · 3.0.3 试用版",
+      "addon_version": "3.0.3",
+      "addon_description": "用本地学术翻译模型生成原版式中文 PDF，保留分栏、公式和图表。",
+      "min_zotero_version": "8.0",
+      "max_zotero_version": "10.*",
+      "parse_success": true
+    }
+  ]
+}

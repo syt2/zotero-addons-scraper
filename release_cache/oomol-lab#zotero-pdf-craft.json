@@ -1,0 +1,29 @@
+{
+  "enrichment": {
+    "zh": "在Zotero中翻译PDF、OCR扫描件并生成双语版本。",
+    "en": "Translate PDFs while preserving layout, OCR scanned PDFs to EPUB or Markdown, and create bilingual academic editions directly inside Zotero.",
+    "tags": [
+      "ai",
+      "attachment"
+    ],
+    "major": 1
+  },
+  "last_checked": "2026-12-12T06:54:31.919317+00:00",
+  "checked_releases": [
+    {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-11T15:02:07Z",
+      "xpi_asset_id": 865877661,
+      "xpi_name": "zotero-pdf-craft-1.0.0.xpi",
+      "xpi_download_url": "https://github.com/oomol-lab/zotero-pdf-craft/releases/download/v1.0.0/zotero-pdf-craft-1.0.0.xpi",
+      "addon_id": "pdf-craft@pdfcraft.ai",
+      "addon_name": "PDF Craft",
+      "addon_version": "1.0.0",
+      "addon_description": "Translate PDFs while preserving layout, OCR scanned PDFs to EPUB or Markdown, and create bilingual academic editions directly inside Zotero.",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "10.*",
+      "update_url": "https://raw.githubusercontent.com/oomol-lab/zotero-pdf-craft/main/update.json",
+      "parse_success": true
+    }
+  ]
+}
