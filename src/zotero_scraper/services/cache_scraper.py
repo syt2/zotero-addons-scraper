@@ -1,6 +1,7 @@
 """Scraper service that uses release cache to generate output."""
 
 import json
+import math
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Optional
@@ -97,12 +98,14 @@ class CacheScraper:
         # Fill missing scores for fallback entries using available metadata/cache
         self._ensure_scores(result)
 
-        # Sort: recommended first, then by popularity score and stars (descending)
+        # Sort: recommended first, then score/stars descending, then repo name
         result.sort(
             key=lambda x: (
-                not x.get("recommended", False),
+                not bool(x.get("recommended", False)),
                 -self._numeric_score(x.get("score")),
-                -(x.get("stars") or 0),
+                -self._numeric_stars(x),
+                str(x.get("repo") or "").lower(),
+                str(x.get("repo") or ""),
             )
         )
 
@@ -312,11 +315,32 @@ class CacheScraper:
         return None
 
     @staticmethod
-    def _numeric_score(value: Any) -> float:
-        """Return a numeric score or 0.0 when missing/invalid."""
-        if isinstance(value, (int, float)) and not isinstance(value, bool):
-            return float(value)
-        return 0.0
+    def _is_valid_score(value: Any) -> bool:
+        """Return True when value is a finite int/float (excluding bool)."""
+        return (
+            isinstance(value, (int, float))
+            and not isinstance(value, bool)
+            and math.isfinite(value)
+        )
+
+    @classmethod
+    def _numeric_score(cls, value: Any) -> float:
+        """Return a finite numeric score or 0.0 when missing/invalid."""
+        return float(value) if cls._is_valid_score(value) else 0.0
+
+    @staticmethod
+    def _numeric_stars(item: dict[str, Any]) -> int:
+        """Return a safe non-negative star count from item metadata."""
+        raw = item.get("stars")
+        if raw is None:
+            raw = item.get("star")
+        if isinstance(raw, bool):
+            return 0
+        if isinstance(raw, int):
+            return max(0, raw)
+        if isinstance(raw, float) and math.isfinite(raw):
+            return max(0, int(raw))
+        return 0
 
     @staticmethod
     def _pick_latest_date(dates: list[str]) -> str | None:
@@ -343,8 +367,7 @@ class CacheScraper:
     def _ensure_scores(self, items: list[dict[str, Any]]) -> None:
         """Populate scores for any entries missing one after fallback merging."""
         for item in items:
-            raw_score = item.get("score")
-            if isinstance(raw_score, (int, float)) and not isinstance(raw_score, bool):
+            if self._is_valid_score(item.get("score")):
                 continue
             repo = item.get("repo")
             repo_cache = (

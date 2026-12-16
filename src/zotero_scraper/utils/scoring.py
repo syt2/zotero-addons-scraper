@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
+from ..config.constants import ContentTypes
+
 RECENT_WINDOW_DAYS = 180
 MIN_SPAN_DAYS = 30
 FRESH_DAYS = 180
@@ -19,6 +21,46 @@ ARCHIVED_MULTIPLIER = 0.5
 HISTORICAL_RATE_FLOOR_RATIO = 0.3
 STAR_WEIGHT = 0.45
 DOWNLOAD_WEIGHT = 0.55
+
+
+def _coerce_non_negative_int(value: Any, *, strict: bool = False) -> int:
+    """Convert numeric input to a non-negative integer."""
+    if value is None:
+        return 0
+    if isinstance(value, bool):
+        if strict:
+            raise TypeError("Boolean is not a valid integer metric")
+        return 0
+    if isinstance(value, int):
+        return max(0, value)
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            if strict:
+                raise ValueError("Non-finite float is not a valid integer metric")
+            return 0
+        return max(0, int(value))
+    if isinstance(value, str):
+        stripped = value.strip()
+        if not stripped:
+            return 0
+        try:
+            return max(0, int(stripped))
+        except ValueError:
+            if strict:
+                raise
+            return 0
+    if strict:
+        raise TypeError(f"Unsupported integer metric type: {type(value).__name__}")
+    return 0
+
+
+def _coerce_optional_str(value: Any) -> str:
+    """Validate optional string fields during deserialization."""
+    if value is None:
+        return ""
+    if not isinstance(value, str):
+        raise TypeError(f"Expected str or None, got {type(value).__name__}")
+    return value
 
 
 @dataclass(frozen=True)
@@ -43,12 +85,14 @@ class DownloadStats:
     def from_dict(cls, data: dict[str, Any]) -> DownloadStats:
         """Deserialize stats from dict."""
         return cls(
-            total_downloads=max(0, int(data.get("total_downloads", 0) or 0)),
-            recent_downloads_180d=max(
-                0, int(data.get("recent_downloads_180d", 0) or 0)
+            total_downloads=_coerce_non_negative_int(
+                data.get("total_downloads", 0), strict=True
             ),
-            latest_release_at=str(data.get("latest_release_at", "") or ""),
-            oldest_release_at=str(data.get("oldest_release_at", "") or ""),
+            recent_downloads_180d=_coerce_non_negative_int(
+                data.get("recent_downloads_180d", 0), strict=True
+            ),
+            latest_release_at=_coerce_optional_str(data.get("latest_release_at")),
+            oldest_release_at=_coerce_optional_str(data.get("oldest_release_at")),
         )
 
 
@@ -70,6 +114,14 @@ def parse_iso_datetime(value: str | None) -> datetime | None:
     return dt.astimezone(timezone.utc)
 
 
+def _is_xpi_asset(asset: dict[str, Any]) -> bool:
+    """Return True if a GitHub release asset represents a Zotero XPI package."""
+    asset_name = asset.get("name")
+    if isinstance(asset_name, str) and asset_name.lower().endswith(".xpi"):
+        return True
+    return asset.get("content_type") == ContentTypes.XPI
+
+
 def summarize_release_downloads(
     releases: Sequence[dict[str, Any]],
     now: datetime | None = None,
@@ -86,7 +138,7 @@ def summarize_release_downloads(
     oldest_str = ""
 
     for release in releases:
-        if not isinstance(release, dict):
+        if not isinstance(release, dict) or release.get("draft") is True:
             continue
 
         pub_str = release.get("published_at") or release.get("created_at") or ""
@@ -96,13 +148,11 @@ def summarize_release_downloads(
         xpi_downloads = 0
         if isinstance(assets, list):
             for asset in assets:
-                if not isinstance(asset, dict):
+                if not isinstance(asset, dict) or not _is_xpi_asset(asset):
                     continue
-                asset_name = asset.get("name")
-                if isinstance(asset_name, str) and asset_name.lower().endswith(".xpi"):
-                    count = asset.get("download_count", 0)
-                    if isinstance(count, (int, float)) and count > 0:
-                        xpi_downloads += int(count)
+                xpi_downloads += _coerce_non_negative_int(
+                    asset.get("download_count", 0)
+                )
 
         total_downloads += xpi_downloads
 
@@ -128,7 +178,7 @@ def summarize_release_downloads(
 
 
 def calculate_popularity_score(
-    stars: int | None,
+    stars: Any,
     download_stats: DownloadStats | None = None,
     *,
     archived: bool = False,
@@ -137,13 +187,16 @@ def calculate_popularity_score(
 ) -> float:
     """Calculate a popularity score from stars, download velocity, and freshness."""
     current_time = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
-    safe_stars = max(0, int(stars or 0))
+    safe_stars = _coerce_non_negative_int(stars)
 
-    latest_dt = parse_iso_datetime(
+    stats_latest_dt = parse_iso_datetime(
         download_stats.latest_release_at if download_stats else None
     )
-    if latest_dt is None:
-        latest_dt = parse_iso_datetime(fallback_release_date)
+    fallback_dt = parse_iso_datetime(fallback_release_date)
+    if stats_latest_dt is not None and fallback_dt is not None:
+        latest_dt: datetime | None = max(stats_latest_dt, fallback_dt)
+    else:
+        latest_dt = stats_latest_dt or fallback_dt
 
     oldest_dt = parse_iso_datetime(
         download_stats.oldest_release_at if download_stats else None

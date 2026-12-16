@@ -430,3 +430,117 @@ def test_cache_scraper_preserves_previous_fallback_score(temp_dir: Path) -> None
 
     results = scraper.scrape_all()
     assert results[0]["score"] == 77.77
+
+
+def test_summarize_release_downloads_skips_drafts_and_xpi_mime() -> None:
+    """Draft releases must be skipped; XPI MIME type counts even without .xpi suffix."""
+    releases = [
+        {
+            "tag_name": "v2.0.0-draft",
+            "draft": True,
+            "created_at": _iso_days_ago(1),
+            "assets": [{"name": "draft.xpi", "download_count": 99999}],
+        },
+        {
+            "tag_name": "v1.0.0",
+            "published_at": _iso_days_ago(20),
+            "assets": [
+                {
+                    "name": "package-without-ext",
+                    "content_type": "application/x-xpinstall",
+                    "download_count": 321,
+                }
+            ],
+        },
+    ]
+
+    stats = summarize_release_downloads(releases, now=NOW)
+    assert stats.total_downloads == 321
+    assert stats.recent_downloads_180d == 321
+    assert stats.latest_release_at == _iso_days_ago(20)
+
+
+def test_calculate_popularity_score_uses_newer_fallback_release_date() -> None:
+    """Newer fallback_release_date overrides stale stats for freshness."""
+    stale_stats = DownloadStats(
+        total_downloads=1000,
+        recent_downloads_180d=0,
+        latest_release_at=_iso_days_ago(900),
+        oldest_release_at=_iso_days_ago(1000),
+    )
+    score_stale = calculate_popularity_score(100, stale_stats, now=NOW)
+    score_with_newer_release = calculate_popularity_score(
+        100,
+        stale_stats,
+        fallback_release_date=_iso_days_ago(5),
+        now=NOW,
+    )
+    assert score_with_newer_release > score_stale
+
+
+def test_repo_cache_rejects_boolean_or_non_string_download_stats() -> None:
+    """Boolean counts or non-string timestamps in download_stats should be rejected."""
+    bool_cache = RepoCache.from_dict(
+        {"download_stats": {"total_downloads": True}, "checked_releases": []}
+    )
+    list_date_cache = RepoCache.from_dict(
+        {"download_stats": {"latest_release_at": ["bad"]}, "checked_releases": []}
+    )
+    assert bool_cache.download_stats is None
+    assert list_date_cache.download_stats is None
+
+
+def test_cache_scraper_deterministic_tie_break_and_nan_fallback(
+    temp_dir: Path,
+) -> None:
+    """Tied score/stars order deterministically by repo; NaN fallback is recomputed."""
+    input_dir = temp_dir / "addons"
+    input_dir.mkdir()
+    cache = ReleaseCache(temp_dir / "release_cache")
+
+    for repo in ["zeta/addon", "Alpha/addon", "beta/addon"]:
+        (input_dir / repo.replace("/", "@")).write_text("{}", encoding="utf-8")
+        cache.add_release(
+            repo,
+            CachedRelease(
+                tag="v1.0.0",
+                published_at=_iso_days_ago(10),
+                xpi_asset_id=1,
+                xpi_name="addon.xpi",
+                xpi_download_url="https://example.com/addon.xpi",
+                addon_id=f"{repo}@example.com",
+                addon_name=repo,
+                addon_version="1.0.0",
+                min_zotero_version="7.0",
+                max_zotero_version="7.*",
+            ),
+        )
+
+    config = ScraperConfig(
+        input_dir=input_dir,
+        output_file=temp_dir / "out" / "addon_infos.json",
+        previous_info_urls=["https://example.com/prev.json"],
+        max_workers=4,
+    )
+    scraper = CacheScraper(config, cache, target_zotero_versions=["7"])
+    scraper.github = Mock()
+    scraper.github.get_user.return_value = None
+    scraper.github.get_repo.return_value = None
+    scraper.enricher = Mock()
+
+    def fake_fallback(current: list[dict], url: str) -> list[dict]:
+        for item in current:
+            item["stars"] = 10
+            item["score"] = float("nan")
+        return current
+
+    scraper.fallback = Mock()
+    scraper.fallback.apply_fallback.side_effect = fake_fallback
+
+    results = scraper.scrape_all()
+    assert [r["repo"] for r in results] == [
+        "Alpha/addon",
+        "beta/addon",
+        "zeta/addon",
+    ]
+    assert all(isinstance(r["score"], float) and r["score"] > 0 for r in results)
