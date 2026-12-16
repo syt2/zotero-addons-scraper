@@ -29,6 +29,7 @@ class RepoInfo:
 
     description: Optional[str]
     stargazers_count: int
+    archived: bool = False
 
 
 @dataclass
@@ -120,6 +121,7 @@ class GitHubClient(BaseHTTPClient):
             return RepoInfo(
                 description=data.get("description"),
                 stargazers_count=data.get("stargazers_count", 0),
+                archived=bool(data.get("archived", False)),
             )
         except RateLimitError:
             raise

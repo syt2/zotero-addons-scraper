@@ -5,12 +5,13 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Optional
 
-from ..cache.release_cache import CachedRelease, ReleaseCache
-from ..clients.github import GitHubClient
+from ..cache.release_cache import CachedRelease, ReleaseCache, RepoCache
+from ..clients.github import GitHubClient, RepoInfo
 from ..config.settings import ScraperConfig
 from ..exceptions import RateLimitError
 from ..models.addon import AddonInfo, AddonRelease, Author, XpiDownloadUrls
 from ..utils.logging import get_logger
+from ..utils.scoring import calculate_popularity_score, parse_iso_datetime
 from .enrichment import CatalogEnricher
 from .fallback import FallbackService
 from .publisher import PublisherService
@@ -93,9 +94,16 @@ class CacheScraper:
         for url in self.config.previous_info_urls:
             result = self.fallback.apply_fallback(result, url)
 
-        # Sort: recommended first, then by stars (descending)
+        # Fill missing scores for fallback entries using available metadata/cache
+        self._ensure_scores(result)
+
+        # Sort: recommended first, then by popularity score and stars (descending)
         result.sort(
-            key=lambda x: (not x.get("recommended", False), -(x.get("stars") or 0))
+            key=lambda x: (
+                not x.get("recommended", False),
+                -self._numeric_score(x.get("score")),
+                -(x.get("stars") or 0),
+            )
         )
 
         # Save output
@@ -207,7 +215,7 @@ class CacheScraper:
         self._fetch_author_info(addon_info, owner)
 
         # Fetch repository info
-        self._fetch_repo_info(addon_info, owner, name)
+        repo_info = self._fetch_repo_info(addon_info, owner, name)
 
         # Use addon info from first release
         first_release = releases[0]
@@ -215,6 +223,16 @@ class CacheScraper:
             addon_info.name = first_release.name
         if first_release.description and not addon_info.description:
             addon_info.description = first_release.description
+
+        if repo_info is not None:
+            repo_cache = self.cache.get_repo_cache(repo)
+            fallback_release_date = self._latest_release_date(releases, repo_cache)
+            addon_info.score = calculate_popularity_score(
+                stars=repo_info.stargazers_count,
+                download_stats=repo_cache.download_stats,
+                archived=repo_info.archived,
+                fallback_release_date=fallback_release_date,
+            )
 
         self.enricher.apply(addon_info, self.cache, self.github)
         return addon_info
@@ -282,12 +300,72 @@ class CacheScraper:
                 avatar=user_info.avatar_url,
             )
 
-    def _fetch_repo_info(self, addon_info: AddonInfo, owner: str, name: str) -> None:
+    def _fetch_repo_info(
+        self, addon_info: AddonInfo, owner: str, name: str
+    ) -> RepoInfo | None:
         """Fetch repository info from GitHub."""
         if repo_info := self.github.get_repo(owner, name):
             if not addon_info.description and repo_info.description:
                 addon_info.description = repo_info.description
             addon_info.stars = repo_info.stargazers_count
+            return repo_info
+        return None
+
+    @staticmethod
+    def _numeric_score(value: Any) -> float:
+        """Return a numeric score or 0.0 when missing/invalid."""
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            return float(value)
+        return 0.0
+
+    @staticmethod
+    def _pick_latest_date(dates: list[str]) -> str | None:
+        """Pick the newest valid ISO-8601 timestamp from candidate strings."""
+        latest_pair = None
+        for raw in dates:
+            parsed = parse_iso_datetime(raw)
+            if parsed is None:
+                continue
+            if latest_pair is None or parsed > latest_pair[0]:
+                latest_pair = (parsed, raw)
+        return latest_pair[1] if latest_pair else None
+
+    def _latest_release_date(
+        self, releases: list[AddonRelease], repo_cache: RepoCache
+    ) -> str | None:
+        """Find the newest release timestamp across selected and cached releases."""
+        dates = [r.releaseDate for r in releases if r.releaseDate]
+        latest_cached = repo_cache.get_latest_release()
+        if latest_cached and latest_cached.published_at:
+            dates.append(latest_cached.published_at)
+        return self._pick_latest_date(dates)
+
+    def _ensure_scores(self, items: list[dict[str, Any]]) -> None:
+        """Populate scores for any entries missing one after fallback merging."""
+        for item in items:
+            raw_score = item.get("score")
+            if isinstance(raw_score, (int, float)) and not isinstance(raw_score, bool):
+                continue
+            repo = item.get("repo")
+            repo_cache = (
+                self.cache.get_repo_cache(repo)
+                if isinstance(repo, str) and repo
+                else None
+            )
+            release_dates = [
+                r["releaseDate"]
+                for r in item.get("releases", [])
+                if isinstance(r, dict) and isinstance(r.get("releaseDate"), str)
+            ]
+            if repo_cache is not None:
+                latest_cached = repo_cache.get_latest_release()
+                if latest_cached and latest_cached.published_at:
+                    release_dates.append(latest_cached.published_at)
+            item["score"] = calculate_popularity_score(
+                stars=item.get("stars") or item.get("star") or 0,
+                download_stats=repo_cache.download_stats if repo_cache else None,
+                fallback_release_date=self._pick_latest_date(release_dates),
+            )
 
     def _save_output(self, data: list[dict[str, Any]]) -> None:
         """Save output to file."""

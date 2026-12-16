@@ -9,6 +9,7 @@ from typing import Any, Optional
 
 from ..models.enrichment import Enrichment
 from ..utils.logging import get_logger
+from ..utils.scoring import DownloadStats
 
 logger = get_logger("cache.release_cache")
 
@@ -104,11 +105,17 @@ class RepoCache:
     last_checked: str = ""
     checked_releases: list[CachedRelease] = field(default_factory=list)
     enrichment: Enrichment | None = None
+    download_stats: DownloadStats | None = None
 
     def to_dict(self) -> dict[str, Any]:
         """Convert to dictionary."""
         return {
             **({"enrichment": asdict(self.enrichment)} if self.enrichment else {}),
+            **(
+                {"download_stats": self.download_stats.to_dict()}
+                if self.download_stats is not None
+                else {}
+            ),
             "last_checked": self.last_checked,
             "checked_releases": [r.to_dict() for r in self.checked_releases],
         }
@@ -127,8 +134,16 @@ class RepoCache:
                 enrichment = Enrichment.parse(raw, raw.get("major"))
             except ValueError:
                 logger.warning("Ignoring invalid cached AI metadata")
+        download_stats = None
+        raw_stats = data.get("download_stats")
+        if isinstance(raw_stats, dict):
+            try:
+                download_stats = DownloadStats.from_dict(raw_stats)
+            except (TypeError, ValueError):
+                logger.warning("Ignoring invalid cached download statistics")
         return cls(
             enrichment=enrichment,
+            download_stats=download_stats,
             last_checked=data.get("last_checked", ""),
             checked_releases=releases,
         )
@@ -355,6 +370,14 @@ class ReleaseCache:
         with self._lock:
             self.get_repo_cache(repo).enrichment = enrichment
             self._dirty.add(repo)
+
+    def set_download_stats(self, repo: str, stats: DownloadStats) -> None:
+        """Store aggregated download statistics for a repository."""
+        with self._lock:
+            cache = self.get_repo_cache(repo)
+            if cache.download_stats != stats:
+                cache.download_stats = stats
+                self._dirty.add(repo)
 
     def update_repo_checked_time(self, repo: str) -> None:
         """Update the last checked time for a repository.

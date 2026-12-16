@@ -13,6 +13,7 @@ from ..config.settings import ScraperConfig
 from ..exceptions import RateLimitError
 from ..parsers.xpi_parser import XPIParser
 from ..utils.logging import get_logger
+from ..utils.scoring import summarize_release_downloads
 from ..utils.version import compare_versions
 
 logger = get_logger("services.cache_builder")
@@ -251,6 +252,7 @@ class ReleaseCacheBuilder:
             release["tag_name"] for release in releases
         }
         self.cache.set_observed_release_tags(repo, current_tags)
+        self.cache.set_download_stats(repo, summarize_release_downloads(releases))
         self._remove_missing_releases(repo, owner, name, current_tags, releases)
 
         # Get tags to process

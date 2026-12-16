@@ -158,6 +158,7 @@ class AddonInfo:
     tags: list[str] = field(default_factory=list)
     recommended: bool = False
     ai_summary: dict[str, str] | None = None
+    score: float | None = None
 
     @property
     def owner(self) -> Optional[str]:
@@ -199,6 +200,8 @@ class AddonInfo:
             result["aiSummary"] = self.ai_summary
         if self.recommended:
             result["recommended"] = True
+        if self.score is not None:
+            result["score"] = self.score
         return result
 
     @classmethod
@@ -227,4 +230,5 @@ class AddonInfo:
             tags=data.get("tags", []),
             ai_summary=data.get("aiSummary"),
             recommended=data.get("recommended", False),
+            score=data.get("score"),
         )
