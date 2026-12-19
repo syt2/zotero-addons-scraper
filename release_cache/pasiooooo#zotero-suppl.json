@@ -1,0 +1,35 @@
+{
+  "enrichment": {
+    "zh": "分类、重命名并按引用键导出 Zotero 附件，还可连续阅读正文与补充 PDF。",
+    "en": "Classify, rename, and export Zotero attachments by citation key, and read a paper and its supplementary PDFs in one continuous view.",
+    "tags": [
+      "reader",
+      "attachment"
+    ],
+    "major": 0
+  },
+  "download_stats": {
+    "total_downloads": 22,
+    "recent_downloads_180d": 22,
+    "latest_release_at": "2026-12-17T06:41:53Z",
+    "oldest_release_at": "2026-12-17T06:41:53Z"
+  },
+  "last_checked": "2026-12-17T19:10:35.065994+00:00",
+  "checked_releases": [
+    {
+      "tag": "v0.3.1",
+      "published_at": "2026-12-17T06:41:53Z",
+      "xpi_asset_id": 894428485,
+      "xpi_name": "zotero-suppl-0.3.1.xpi",
+      "xpi_download_url": "https://github.com/pasiooooo/zotero-suppl/releases/download/v0.3.1/zotero-suppl-0.3.1.xpi",
+      "addon_id": "zotero-suppl@pasiooooo.github.io",
+      "addon_name": "Zotero Suppl",
+      "addon_version": "0.3.1",
+      "addon_description": "Classify, rename and export Zotero attachments, and read papers and supplementary PDFs in one continuous view.",
+      "min_zotero_version": "10.0.7",
+      "max_zotero_version": "10.*",
+      "update_url": "https://raw.githubusercontent.com/pasiooooo/zotero-suppl/main/update.json",
+      "parse_success": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "enrichment": {
+    "zh": "在Zotero标签页中打开本地HTML附件，支持完整JavaScript、查找、缩放、重载及一键切换原生阅读器。",
+    "en": "Opens local HTML attachments in a Zotero tab with full JavaScript execution, find-in-page, zoom, reload, and one-click switch to the native reader for annotations.",
+    "tags": [
+      "reader",
+      "attachment"
+    ],
+    "major": 1
+  },
+  "download_stats": {
+    "total_downloads": 15,
+    "recent_downloads_180d": 15,
+    "latest_release_at": "2026-12-18T16:36:17Z",
+    "oldest_release_at": "2026-12-18T16:36:17Z"
+  },
+  "last_checked": "2026-12-19T06:48:57.365007+00:00",
+  "checked_releases": [
+    {
+      "tag": "v1.1.0",
+      "published_at": "2026-12-18T16:36:17Z",
+      "xpi_asset_id": 902000221,
+      "xpi_name": "zotero-interactive-html-viewer.xpi",
+      "xpi_download_url": "https://github.com/loveychen/zotero-interactive-html-viewer/releases/download/v1.1.0/zotero-interactive-html-viewer.xpi",
+      "addon_id": "interactive-html-viewer@loveychen.github.io",
+      "addon_name": "Interactive HTML Viewer",
+      "addon_version": "1.1.0",
+      "addon_description": "Open local HTML attachments inside a Zotero tab with full JavaScript, SVG interactivity, find-in-page, zoom, reload, and one-click switch back to the native reader.",
+      "min_zotero_version": "8.0",
+      "max_zotero_version": "11.*",
+      "update_url": "https://github.com/loveychen/zotero-interactive-html-viewer/releases/latest/download/update.json",
+      "parse_success": true
+    }
+  ]
+}
