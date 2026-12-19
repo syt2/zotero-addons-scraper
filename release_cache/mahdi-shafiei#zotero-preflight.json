@@ -1,0 +1,35 @@
+{
+  "enrichment": {
+    "zh": "预览式Zotero库清理插件，可查找并修复重复记录、元数据、PDF、标签和引用键问题。",
+    "en": "A Zotero 10 plugin that finds duplicate and broken records and repairs them only after a preview. It scans selected items, collections, or the whole library for stale or missing metadata, duplicate records and PDFs, messy tags and citation keys, and offers a preview where you select each change before applying. It also reconciles duplicates via arXiv, updates metadata from OpenAlex, and checks DOI registration with doi.org. Designed for large libraries with batched processing and safe, undoable changes.",
+    "tags": [
+      "metadata",
+      "utility"
+    ],
+    "major": 0
+  },
+  "download_stats": {
+    "total_downloads": 18,
+    "recent_downloads_180d": 18,
+    "latest_release_at": "2026-12-18T01:16:51Z",
+    "oldest_release_at": "2026-12-18T01:16:51Z"
+  },
+  "last_checked": "2026-12-19T06:48:36.872453+00:00",
+  "checked_releases": [
+    {
+      "tag": "v0.5.2",
+      "published_at": "2026-12-18T01:16:51Z",
+      "xpi_asset_id": 898722022,
+      "xpi_name": "zotero-preflight-0.5.2.xpi",
+      "xpi_download_url": "https://github.com/mahdi-shafiei/zotero-preflight/releases/download/v0.5.2/zotero-preflight-0.5.2.xpi",
+      "addon_id": "zotero-preflight@mahdi-shafiei.github.io",
+      "addon_name": "Preflight for Zotero",
+      "addon_version": "0.5.2",
+      "addon_description": "Preview-first Zotero library hygiene for OpenAlex metadata refresh, duplicate reconciliation, PDF cleanup, tags, citation keys, and large-library safety.",
+      "min_zotero_version": "10.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://github.com/mahdi-shafiei/zotero-preflight/releases/latest/download/update.json",
+      "parse_success": true
+    }
+  ]
+}

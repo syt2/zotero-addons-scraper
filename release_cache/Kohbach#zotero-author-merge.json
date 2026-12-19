@@ -1,0 +1,50 @@
+{
+  "enrichment": {
+    "zh": "将同一作者的不同姓名变体合并为一种拼写，提供候选组、目标拼写选择、预览、撤销历史及全部作者视图。",
+    "en": "Merges name variants of the same author into one spelling. Features candidate groups, target spelling selection, preview of changes, undo history, and an all-authors view with filter. Works on My Library.",
+    "tags": [
+      "metadata",
+      "utility"
+    ],
+    "major": 0
+  },
+  "download_stats": {
+    "total_downloads": 40,
+    "recent_downloads_180d": 40,
+    "latest_release_at": "2026-12-12T19:55:15Z",
+    "oldest_release_at": "2026-12-12T19:42:55Z"
+  },
+  "last_checked": "2026-12-13T01:02:24.033648+00:00",
+  "checked_releases": [
+    {
+      "tag": "v0.1.1",
+      "published_at": "2026-12-12T19:55:15Z",
+      "xpi_asset_id": 871565358,
+      "xpi_name": "author-merge-0.1.1.xpi",
+      "xpi_download_url": "https://github.com/Kohbach/zotero-author-merge/releases/download/v0.1.1/author-merge-0.1.1.xpi",
+      "addon_id": "author-merge@kohbach.github.io",
+      "addon_name": "Author Merge",
+      "addon_version": "0.1.1",
+      "addon_description": "Merges name variants of the same author (e.g. “A. P. Miller” and “Andreas Peter Miller”) into one spelling, so citation styles no longer treat them as different people.",
+      "min_zotero_version": "10.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://github.com/Kohbach/zotero-author-merge/releases/latest/download/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-12T19:42:55Z",
+      "xpi_asset_id": 871526134,
+      "xpi_name": "author-merge-0.1.0.xpi",
+      "xpi_download_url": "https://github.com/Kohbach/zotero-author-merge/releases/download/v0.1.0/author-merge-0.1.0.xpi",
+      "addon_id": "author-merge@kohbach.github.io",
+      "addon_name": "Author Merge",
+      "addon_version": "0.1.0",
+      "addon_description": "Merges name variants of the same author (e.g. “A. P. Miller” and “Andreas Peter Miller”) into one spelling, so citation styles no longer treat them as different people.",
+      "min_zotero_version": "10.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://github.com/Kohbach/zotero-author-merge/releases/latest/download/updates.json",
+      "parse_success": true
+    }
+  ]
+}
