@@ -1,9 +1,23 @@
-"""Helpers for creating Zotero-version-specific addon info files."""
+"""Helpers for creating complete and version-specific addon catalogs."""
 
 from collections.abc import Iterable
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
+
+
+def compact_catalog_in_place(addon_infos: Iterable[dict[str, Any]]) -> None:
+    """Compact serialized records after fallback so old data cannot refill them."""
+    for addon in addon_infos:
+        legacy_stars = addon.pop("star", None)
+        if legacy_stars is not None:
+            addon.setdefault("stars", legacy_stars)
+        for release in addon.get("releases", []):
+            if not isinstance(release, dict):
+                continue
+            for key in ("name", "description"):
+                if key in release and key in addon and release[key] == addon[key]:
+                    del release[key]
 
 
 def version_output_path(output_file: Path, zotero_version: str) -> Path:

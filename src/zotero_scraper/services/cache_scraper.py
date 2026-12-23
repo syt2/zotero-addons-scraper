@@ -17,6 +17,7 @@ from .enrichment import CatalogEnricher
 from .fallback import FallbackService
 from .publisher import PublisherService
 from .version_outputs import (
+    compact_catalog_in_place,
     split_addon_infos_by_zotero_version,
     version_output_path,
 )
@@ -109,7 +110,7 @@ class CacheScraper:
             )
         )
 
-        # Save output
+        compact_catalog_in_place(result)
         self._save_output(result)
         self._save_version_outputs(result)
         self.cache.save()

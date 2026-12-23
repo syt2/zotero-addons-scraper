@@ -15,6 +15,7 @@ from ..utils.logging import get_logger
 from ..utils.version import compare_versions
 from .fallback import FallbackService
 from .publisher import PublisherService
+from .version_outputs import compact_catalog_in_place
 
 logger = get_logger("services.scraper")
 
@@ -71,7 +72,7 @@ class AddonScraper:
         # Sort by stars (descending)
         result.sort(key=lambda x: x.get("stars") or 0, reverse=True)
 
-        # Save output
+        compact_catalog_in_place(result)
         self._save_output(result)
 
         return result

@@ -6,9 +6,11 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 from zotero_scraper.config.settings import ScraperConfig
+from zotero_scraper.models.addon import AddonInfo, AddonRelease
 from zotero_scraper.services.cache_scraper import CacheScraper
 from zotero_scraper.services.publisher import PublisherService
 from zotero_scraper.services.version_outputs import (
+    compact_catalog_in_place,
     split_addon_infos_by_zotero_version,
     version_output_path,
 )
@@ -92,6 +94,71 @@ def test_cache_scraper_writes_dynamic_version_outputs(temp_dir: Path) -> None:
         {**data[0], "releases": [data[0]["releases"][1]]},
         data[1],
     ]
+
+
+def test_compaction_preserves_legacy_count_and_release_only_metadata() -> None:
+    release = {"name": "Example", "description": "摘要"}
+    addon = {"star": 0, "releases": [release.copy()]}
+    compact_catalog_in_place([addon])
+    assert addon == {"stars": 0, "releases": [release]}
+
+
+def test_catalog_omits_only_exact_duplicates_after_fallback(
+    tmp_path: Path, requests_mock
+) -> None:
+    previous = "https://example.org/previous.json"
+    config = ScraperConfig(
+        output_file=tmp_path / "addon_infos.json", previous_info_urls=[previous]
+    )
+    addon = AddonInfo(
+        repo="owner/repo",
+        name="Example",
+        description="摘要",
+        stars=42,
+        score=0.0,
+        releases=[
+            AddonRelease("8", "v3", name="Example", description="摘要"),
+            AddonRelease("7", "v2", name="Example", description="摘要 "),
+            AddonRelease("6", "v1", name="Legacy"),
+        ],
+    )
+    requests_mock.get(
+        previous,
+        json=[
+            {
+                "repo": addon.repo,
+                "star": 10,
+                "releases": [
+                    {"tagName": "v3", "name": "Stale"},
+                    {"tagName": "v1", "description": "摘要"},
+                ],
+            }
+        ],
+    )
+    scraper = CacheScraper(config, Mock(), ["8", "7", "6"])
+    scraper._load_repos_from_input = Mock(return_value=[addon.repo])
+    scraper._process_repo = Mock(return_value=addon)
+    result = scraper.scrape_all()
+
+    releases = [
+        {"targetZoteroVersion": "8", "tagName": "v3"},
+        {"targetZoteroVersion": "7", "tagName": "v2", "description": "摘要 "},
+        {"targetZoteroVersion": "6", "tagName": "v1", "name": "Legacy"},
+    ]
+    expected = {
+        "repo": addon.repo,
+        "name": "Example",
+        "description": "摘要",
+        "stars": 42,
+        "score": 0.0,
+        "releases": releases,
+    }
+    assert result == json.loads(config.output_file.read_text()) == [expected]
+    for release in releases:
+        path = scraper.version_output_files[release["targetZoteroVersion"]]
+        assert json.loads(path.read_text()) == [{**expected, "releases": [release]}]
+    assert addon.releases[0].name == "Example"
+    assert addon.releases[0].description == "摘要"
 
 
 def test_cache_scraper_deduplicates_target_versions() -> None:

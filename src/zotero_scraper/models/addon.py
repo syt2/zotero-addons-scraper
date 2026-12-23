@@ -173,10 +173,7 @@ class AddonInfo:
         return parts[1] if len(parts) == 2 else None
 
     def to_dict(self) -> dict[str, Any]:
-        """Convert to dictionary for JSON serialization.
-
-        Maintains backward compatibility with existing output format.
-        """
+        """Convert to dictionary for JSON serialization."""
         result: dict[str, Any] = {}
         if self.repo:
             result["repo"] = self.repo
@@ -188,8 +185,6 @@ class AddonInfo:
             result["description"] = self.description
         if self.stars:
             result["stars"] = self.stars
-            # Backward compatibility: keep "star" field for older versions
-            result["star"] = self.stars
         if self.author:
             author_dict = self.author.to_dict()
             if author_dict:

@@ -169,8 +169,8 @@ class TestAddonInfo:
         addon = AddonInfo(repo="invalid", releases=[])
         assert addon.repository is None
 
-    def test_to_dict_backward_compatible(self):
-        """Test to_dict maintains backward compatibility."""
+    def test_to_dict_uses_only_canonical_stars(self):
+        """The catalog exposes the star count once."""
         addon = AddonInfo(
             repo="owner/repo",
             releases=[AddonRelease(targetZoteroVersion="7", tagName="v1.0")],
@@ -180,9 +180,8 @@ class TestAddonInfo:
         )
         result = addon.to_dict()
 
-        # Check backward compatibility: both "stars" and "star" should exist
         assert result["stars"] == 100
-        assert result["star"] == 100
+        assert "star" not in result
         assert result["repo"] == "owner/repo"
         assert result["name"] == "Test"
         assert result["author"] == {"name": "Author"}

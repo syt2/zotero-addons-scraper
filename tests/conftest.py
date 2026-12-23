@@ -75,7 +75,6 @@ def sample_addon_info_output() -> dict[str, Any]:
         "name": "repo",
         "description": "Test repository",
         "stars": 100,
-        "star": 100,
         "author": {
             "name": "Test Author",
             "url": "https://github.com/owner",
