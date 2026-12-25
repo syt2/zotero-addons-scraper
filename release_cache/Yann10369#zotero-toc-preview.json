@@ -1,0 +1,35 @@
+{
+  "enrichment": {
+    "zh": "通过 Windows OCR 识别扫描版 PDF 目录页，预览、校对并保存多级 PDF 书签。",
+    "en": "Uses Windows OCR to recognize pages from a scanned PDF table of contents, then lets users preview, proofread, and save multilevel PDF bookmarks.",
+    "tags": [
+      "reader",
+      "attachment"
+    ],
+    "major": 1
+  },
+  "download_stats": {
+    "total_downloads": 31,
+    "recent_downloads_180d": 31,
+    "latest_release_at": "2026-12-19T03:17:35Z",
+    "oldest_release_at": "2026-12-19T03:17:35Z"
+  },
+  "last_checked": "2026-12-19T06:47:50.096240+00:00",
+  "checked_releases": [
+    {
+      "tag": "v1.1.0",
+      "published_at": "2026-12-19T03:17:35Z",
+      "xpi_asset_id": 904199953,
+      "xpi_name": "zotero-toc-preview.xpi",
+      "xpi_download_url": "https://github.com/Yann10369/zotero-toc-preview/releases/download/v1.1.0/zotero-toc-preview.xpi",
+      "addon_id": "toc-preview@local.zotero",
+      "addon_name": "书页 · 目录识别",
+      "addon_version": "1.1.0",
+      "addon_description": "Windows 离线目录 OCR。预览、校对并写入多级 PDF 书签。需要 Python 环境。",
+      "min_zotero_version": "10.0",
+      "max_zotero_version": "10.*",
+      "update_url": "https://github.com/Yann10369/zotero-toc-preview/releases/latest/download/update.json",
+      "parse_success": true
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "enrichment": {
+    "zh": "在Zotero条目列表中添加可排序的标签列，支持按标签排序并实时更新。",
+    "en": "Adds a sortable Tags column to the Zotero items list. Shows each item's tags alphabetically, allows sorting by them (untagged items last in ascending order), stays up to date when tags are added, renamed, or deleted, and follows the Tag Selector's 'Display Automatic' setting.",
+    "tags": [
+      "interface",
+      "utility"
+    ],
+    "major": 0
+  },
+  "download_stats": {
+    "total_downloads": 91,
+    "recent_downloads_180d": 91,
+    "latest_release_at": "2026-12-19T12:40:14Z",
+    "oldest_release_at": "2026-12-16T08:57:46Z"
+  },
+  "last_checked": "2026-12-19T15:35:09.864616+00:00",
+  "checked_releases": [
+    {
+      "tag": "v0.3.1",
+      "published_at": "2026-12-16T08:57:46Z",
+      "xpi_asset_id": 889567277,
+      "xpi_name": "tags-column.xpi",
+      "xpi_download_url": "https://github.com/burakadeveci/zotero-tags-column/releases/download/v0.3.1/tags-column.xpi",
+      "addon_id": "tags-column@burakadeveci.github.io",
+      "addon_name": "Tags Column",
+      "addon_version": "0.3.1",
+      "addon_description": "Adds a sortable Tags column to the Zotero items list",
+      "min_zotero_version": "6.999",
+      "max_zotero_version": "10.*",
+      "update_url": "https://github.com/burakadeveci/zotero-tags-column/releases/download/release/update.json",
+      "parse_success": true
+    },
+    {
+      "tag": "release",
+      "published_at": "2026-12-16T08:57:50Z",
+      "xpi_asset_id": 0,
+      "xpi_name": "",
+      "xpi_download_url": "",
+      "parse_success": false,
+      "parse_error": "No XPI found or parse failed"
+    },
+    {
+      "tag": "v0.3.2",
+      "published_at": "2026-12-19T12:40:14Z",
+      "xpi_asset_id": 905930919,
+      "xpi_name": "tags-column.xpi",
+      "xpi_download_url": "https://github.com/burakadeveci/zotero-tags-column/releases/download/v0.3.2/tags-column.xpi",
+      "addon_id": "tags-column@burakadeveci.github.io",
+      "addon_name": "Tags Column",
+      "addon_version": "0.3.2",
+      "addon_description": "Adds a sortable Tags column to the Zotero items list",
+      "min_zotero_version": "6.999",
+      "max_zotero_version": "10.*",
+      "update_url": "https://github.com/burakadeveci/zotero-tags-column/releases/download/release/update.json",
+      "parse_success": true
+    }
+  ]
+}
