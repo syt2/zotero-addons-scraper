@@ -1,0 +1,34 @@
+{
+  "enrichment": {
+    "zh": "专利PDF识别与元数据更新插件",
+    "en": "Zotero plugin to identify patent PDFs and update patent metadata for CN, US, WO, and EP patents.",
+    "tags": [
+      "metadata"
+    ],
+    "major": 0
+  },
+  "download_stats": {
+    "total_downloads": 15,
+    "recent_downloads_180d": 15,
+    "latest_release_at": "2026-12-24T12:37:40Z",
+    "oldest_release_at": "2026-12-24T12:37:40Z"
+  },
+  "last_checked": "2026-12-26T01:14:02.711853+00:00",
+  "checked_releases": [
+    {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-24T12:37:40Z",
+      "xpi_asset_id": 934434951,
+      "xpi_name": "zotero-patent.xpi",
+      "xpi_download_url": "https://github.com/heimi98/zotero-patent/releases/download/v0.1.0/zotero-patent.xpi",
+      "addon_id": "zotero-patent@xuan.dev",
+      "addon_name": "Zotero Patent Metadata",
+      "addon_version": "0.1.0",
+      "addon_description": "Retrieve and update Chinese and English patent metadata",
+      "min_zotero_version": "10.0.10",
+      "max_zotero_version": "11.*",
+      "update_url": "https://raw.githubusercontent.com/heimi98/zotero-patent/main/update.json",
+      "parse_success": true
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "enrichment": {
+    "zh": "在Zotero中实现英文文献保留原排版的对照翻译，支持同步移动和隐藏原文。",
+    "en": "Provides split-view PDF translation with original layout preserved, synchronized scrolling, and option to hide original text for Zotero 7-10.",
+    "tags": [
+      "reader",
+      "utility"
+    ],
+    "major": 0
+  },
+  "download_stats": {
+    "total_downloads": 1595,
+    "recent_downloads_180d": 381,
+    "latest_release_at": "2026-12-20T08:00:00Z",
+    "oldest_release_at": "2026-03-01T15:24:47Z"
+  },
+  "last_checked": "2026-12-20T10:15:39.672360+00:00",
+  "checked_releases": [
+    {
+      "tag": "v0.4.0",
+      "published_at": "2026-05-29T07:10:01Z",
+      "xpi_asset_id": 432802360,
+      "xpi_name": "fastRead-Python.xpi",
+      "xpi_download_url": "https://github.com/huachuanchuan/ZoteroFastRead/releases/download/v0.4.0/fastRead-Python.xpi",
+      "addon_id": "fastread@example.com",
+      "addon_name": "fastRead",
+      "addon_version": "0.2.14",
+      "addon_description": "Moonlight-style split-view PDF translation with coordinate-mapped hover highlights for Zotero 7/8/9.",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "9.*",
+      "update_url": "https://example.com/fastread/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.3.0",
+      "published_at": "2026-05-11T12:26:41Z",
+      "xpi_asset_id": 417422290,
+      "xpi_name": "fastRead-Python.xpi",
+      "xpi_download_url": "https://github.com/huachuanchuan/ZoteroFastRead/releases/download/v0.3.0/fastRead-Python.xpi",
+      "addon_id": "fastread@example.com",
+      "addon_name": "fastRead",
+      "addon_version": "0.2.0",
+      "addon_description": "Moonlight-style split-view PDF translation with coordinate-mapped hover highlights for Zotero 7/8/9.",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "9.*",
+      "update_url": "https://example.com/fastread/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.2.0",
+      "published_at": "2026-03-04T03:45:28Z",
+      "xpi_asset_id": 366506780,
+      "xpi_name": "fastRead-Python.xpi",
+      "xpi_download_url": "https://github.com/huachuanchuan/ZoteroFastRead/releases/download/v0.2.0/fastRead-Python.xpi",
+      "addon_id": "fastread@example.com",
+      "addon_name": "fastRead",
+      "addon_version": "0.1.4",
+      "addon_description": "Moonlight-style split-view PDF translation with coordinate-mapped hover highlights for Zotero 7.",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "7.1.*",
+      "update_url": "https://example.com/fastread/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.1.0",
+      "published_at": "2026-03-01T15:24:47Z",
+      "xpi_asset_id": 364691568,
+      "xpi_name": "fastRead-Python.xpi",
+      "xpi_download_url": "https://github.com/huachuanchuan/ZoteroFastRead/releases/download/v0.1.0/fastRead-Python.xpi",
+      "addon_id": "fastread@example.com",
+      "addon_name": "fastRead",
+      "addon_version": "0.1.4",
+      "addon_description": "Moonlight-style split-view PDF translation with coordinate-mapped hover highlights for Zotero 7.",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "7.1.*",
+      "update_url": "https://example.com/fastread/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.4.1",
+      "published_at": "2026-11-09T09:22:25Z",
+      "xpi_asset_id": 726896457,
+      "xpi_name": "fastRead-Python.xpi",
+      "xpi_download_url": "https://github.com/huachuanchuan/ZoteroFastRead/releases/download/v0.4.1/fastRead-Python.xpi",
+      "addon_id": "fastread@example.com",
+      "addon_name": "fastRead",
+      "addon_version": "0.4.1",
+      "addon_description": "Moonlight-style split-view PDF translation with coordinate-mapped hover highlights for Zotero 7–10.",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://example.com/fastread/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.4.3",
+      "published_at": "2026-12-17T08:41:12Z",
+      "xpi_asset_id": 894857259,
+      "xpi_name": "fastRead-Python.xpi",
+      "xpi_download_url": "https://github.com/huachuanchuan/ZoteroFastRead/releases/download/v0.4.3/fastRead-Python.xpi",
+      "addon_id": "fastread@example.com",
+      "addon_name": "fastRead",
+      "addon_version": "0.4.3",
+      "addon_description": "Moonlight-style split-view PDF translation with coordinate-mapped hover highlights for Zotero 7–10.",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://example.com/fastread/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.5.6",
+      "published_at": "2026-12-19T06:37:12Z",
+      "xpi_asset_id": 904755560,
+      "xpi_name": "fastRead-0.5.6-Windows-Full.xpi",
+      "xpi_download_url": "https://github.com/huachuanchuan/ZoteroFastRead/releases/download/v0.5.6/fastRead-0.5.6-Windows-Full.xpi",
+      "addon_id": "fastread@example.com",
+      "addon_name": "fastRead",
+      "addon_version": "0.5.6",
+      "addon_description": "Layout-preserving PDF translation and synchronized paragraph reading with local OCR.",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://raw.githubusercontent.com/huachuanchuan/ZoteroFastRead/main/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.5.7",
+      "published_at": "2026-12-20T08:00:00Z",
+      "xpi_asset_id": 909632590,
+      "xpi_name": "fastRead-0.5.7-Windows-Full.xpi",
+      "xpi_download_url": "https://github.com/huachuanchuan/ZoteroFastRead/releases/download/v0.5.7/fastRead-0.5.7-Windows-Full.xpi",
+      "addon_id": "fastread@example.com",
+      "addon_name": "fastRead",
+      "addon_version": "0.5.7",
+      "addon_description": "Layout-preserving PDF translation and synchronized paragraph reading with local OCR.",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://raw.githubusercontent.com/huachuanchuan/ZoteroFastRead/main/updates.json",
+      "parse_success": true
+    }
+  ]
+}

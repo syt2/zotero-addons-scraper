@@ -1,0 +1,80 @@
+{
+  "enrichment": {
+    "zh": "在 Zotero 阅读器中按页对照翻译 PDF、划词解释，并可将论文发送至 ThinkLens，同步知识卡片与批注。",
+    "en": "In Zotero's reader, translate PDFs page by page in a bilingual view, explain selected text, send a paper to ThinkLens, and sync knowledge cards and annotations.",
+    "tags": [
+      "reader",
+      "integration"
+    ],
+    "major": 1
+  },
+  "download_stats": {
+    "total_downloads": 75,
+    "recent_downloads_180d": 75,
+    "latest_release_at": "2026-12-22T14:17:17Z",
+    "oldest_release_at": "2026-12-20T12:02:29Z"
+  },
+  "last_checked": "2026-12-22T20:31:57.133646+00:00",
+  "checked_releases": [
+    {
+      "tag": "v1.0.1",
+      "published_at": "2026-12-20T12:11:02Z",
+      "xpi_asset_id": 910504673,
+      "xpi_name": "zotero-thinklens-1.0.1.xpi",
+      "xpi_download_url": "https://github.com/yangkaiHandsome/zotero_thinklens/releases/download/v1.0.1/zotero-thinklens-1.0.1.xpi",
+      "addon_id": "thinklens@thinklens.cn",
+      "addon_name": "ThinkLens for Zotero",
+      "addon_version": "1.0.1",
+      "addon_description": "在 Zotero 阅读器中按页对照翻译、划词解释，连接 ThinkLens 精读论文并同步知识卡片与批注。",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://github.com/yangkaiHandsome/zotero_thinklens/releases/latest/download/update.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-20T12:02:29Z",
+      "xpi_asset_id": 910472575,
+      "xpi_name": "zotero-thinklens-1.0.0.xpi",
+      "xpi_download_url": "https://github.com/yangkaiHandsome/zotero_thinklens/releases/download/v1.0.0/zotero-thinklens-1.0.0.xpi",
+      "addon_id": "thinklens@thinklens.cn",
+      "addon_name": "ThinkLens for Zotero",
+      "addon_version": "1.0.0",
+      "addon_description": "在 Zotero 阅读器中按页对照翻译、划词解释，连接 ThinkLens 精读论文并同步知识卡片与批注。",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://github.com/yangkaiHandsome/zotero_thinklens/releases/latest/download/update.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v1.0.2",
+      "published_at": "2026-12-21T14:06:08Z",
+      "xpi_asset_id": 916152452,
+      "xpi_name": "zotero-thinklens-1.0.2.xpi",
+      "xpi_download_url": "https://github.com/yangkaiHandsome/zotero_thinklens/releases/download/v1.0.2/zotero-thinklens-1.0.2.xpi",
+      "addon_id": "thinklens@thinklens.cn",
+      "addon_name": "ThinkLens for Zotero",
+      "addon_version": "1.0.2",
+      "addon_description": "在 Zotero 阅读器中按页对照翻译、划词解释，连接 ThinkLens 精读论文并同步知识卡片与批注。",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://github.com/yangkaiHandsome/zotero_thinklens/releases/latest/download/update.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v1.0.3",
+      "published_at": "2026-12-22T14:17:17Z",
+      "xpi_asset_id": 922014561,
+      "xpi_name": "zotero-thinklens-1.0.3.xpi",
+      "xpi_download_url": "https://github.com/yangkaiHandsome/zotero_thinklens/releases/download/v1.0.3/zotero-thinklens-1.0.3.xpi",
+      "addon_id": "thinklens@thinklens.cn",
+      "addon_name": "ThinkLens for Zotero · PDF 翻译与双语对照",
+      "addon_version": "1.0.3",
+      "addon_description": "在 Zotero 中逐页翻译 PDF 论文，保留排版，双语对照阅读原文与译文。支持划词翻译、AI 术语解释及知识卡片与批注同步。免登录试译 3 页。",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://github.com/yangkaiHandsome/zotero_thinklens/releases/latest/download/update.json",
+      "parse_success": true
+    }
+  ]
+}

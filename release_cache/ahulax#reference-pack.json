@@ -1,0 +1,80 @@
+{
+  "enrichment": {
+    "zh": "导出所引文献的PDF，编号排序或合并为一个带索引的PDF。",
+    "en": "Export the PDFs of the sources you cite, numbered and in order, or merged into one PDF with an index. It takes sources from a Word file, collection, or selected items, finds PDFs, and lists missing ones. Free features include numbered copies and an index.csv. Paid features add a merged PDF with cover, index, bookmarks, stamps, splitting, and presets.",
+    "tags": [
+      "attachment",
+      "utility"
+    ],
+    "major": 1
+  },
+  "download_stats": {
+    "total_downloads": 20,
+    "recent_downloads_180d": 20,
+    "latest_release_at": "2026-12-26T10:36:19Z",
+    "oldest_release_at": "2026-12-25T15:15:49Z"
+  },
+  "last_checked": "2026-12-26T11:09:31.414634+00:00",
+  "checked_releases": [
+    {
+      "tag": "1.1.0",
+      "published_at": "2026-12-25T15:51:26Z",
+      "xpi_asset_id": 941417484,
+      "xpi_name": "reference-pack.xpi",
+      "xpi_download_url": "https://github.com/ahulax/reference-pack/releases/download/1.1.0/reference-pack.xpi",
+      "addon_id": "reference-pack@paperworktools",
+      "addon_name": "Reference Pack for Zotero",
+      "addon_version": "1.1.0",
+      "addon_description": "Numbered copies and one merged PDF of the sources you cite. Not affiliated with Zotero.",
+      "min_zotero_version": "10.0.11",
+      "max_zotero_version": "11.*",
+      "update_url": "https://github.com/ahulax/reference-pack/releases/latest/download/update.json",
+      "parse_success": true
+    },
+    {
+      "tag": "1.0.0",
+      "published_at": "2026-12-25T15:15:49Z",
+      "xpi_asset_id": 941256036,
+      "xpi_name": "reference-pack.xpi",
+      "xpi_download_url": "https://github.com/ahulax/reference-pack/releases/download/1.0.0/reference-pack.xpi",
+      "addon_id": "reference-pack@paperworktools",
+      "addon_name": "Reference Pack for Zotero",
+      "addon_version": "1.0.0",
+      "addon_description": "Numbered copies and one merged PDF of the sources you cite. Not affiliated with Zotero.",
+      "min_zotero_version": "10.0.11",
+      "max_zotero_version": "11.*",
+      "update_url": "https://github.com/ahulax/reference-pack/releases/latest/download/update.json",
+      "parse_success": true
+    },
+    {
+      "tag": "1.2.0",
+      "published_at": "2026-12-26T10:36:19Z",
+      "xpi_asset_id": 945857782,
+      "xpi_name": "reference-pack.xpi",
+      "xpi_download_url": "https://github.com/ahulax/reference-pack/releases/download/1.2.0/reference-pack.xpi",
+      "addon_id": "reference-pack@paperworktools",
+      "addon_name": "Reference Pack for Zotero",
+      "addon_version": "1.2.0",
+      "addon_description": "Numbered copies and one merged PDF of the sources you cite. Not affiliated with Zotero.",
+      "min_zotero_version": "10.0.11",
+      "max_zotero_version": "11.*",
+      "update_url": "https://github.com/ahulax/reference-pack/releases/latest/download/update.json",
+      "parse_success": true
+    },
+    {
+      "tag": "1.1.1",
+      "published_at": "2026-12-26T10:26:55Z",
+      "xpi_asset_id": 945817520,
+      "xpi_name": "reference-pack.xpi",
+      "xpi_download_url": "https://github.com/ahulax/reference-pack/releases/download/1.1.1/reference-pack.xpi",
+      "addon_id": "reference-pack@paperworktools",
+      "addon_name": "Reference Pack for Zotero",
+      "addon_version": "1.1.1",
+      "addon_description": "Numbered copies and one merged PDF of the sources you cite. Not affiliated with Zotero.",
+      "min_zotero_version": "10.0.11",
+      "max_zotero_version": "11.*",
+      "update_url": "https://github.com/ahulax/reference-pack/releases/latest/download/update.json",
+      "parse_success": true
+    }
+  ]
+}
