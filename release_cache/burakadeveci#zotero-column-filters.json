@@ -1,0 +1,74 @@
+{
+  "enrichment": {
+    "zh": "在条目列表列标题中添加类似Excel的筛选器。",
+    "en": "Adds Excel-style filters to the column headers of the Zotero items list. Hover a column header and click the funnel icon to filter by text values, date ranges, or tags. Filters combine across columns and work with quick search and Tag Selector.",
+    "tags": [
+      "interface",
+      "utility"
+    ],
+    "major": 0
+  },
+  "download_stats": {
+    "total_downloads": 75,
+    "recent_downloads_180d": 75,
+    "latest_release_at": "2026-12-19T12:40:11Z",
+    "oldest_release_at": "2026-12-16T08:57:48Z"
+  },
+  "last_checked": "2026-12-19T15:32:20.357845+00:00",
+  "checked_releases": [
+    {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-16T11:05:18Z",
+      "xpi_asset_id": 890059545,
+      "xpi_name": "column-filters.xpi",
+      "xpi_download_url": "https://github.com/burakadeveci/zotero-column-filters/releases/download/v0.2.1/column-filters.xpi",
+      "addon_id": "column-filters@burakadeveci.github.io",
+      "addon_name": "Column Filters",
+      "addon_version": "0.2.1",
+      "addon_description": "Excel-style filters in the column headers of the Zotero items list",
+      "min_zotero_version": "10.0",
+      "max_zotero_version": "10.*",
+      "update_url": "https://github.com/burakadeveci/zotero-column-filters/releases/download/release/update.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-16T08:57:48Z",
+      "xpi_asset_id": 889567428,
+      "xpi_name": "column-filters.xpi",
+      "xpi_download_url": "https://github.com/burakadeveci/zotero-column-filters/releases/download/v0.2.0/column-filters.xpi",
+      "addon_id": "column-filters@burakadeveci.github.io",
+      "addon_name": "Column Filters",
+      "addon_version": "0.2.0",
+      "addon_description": "Excel-style filters in the column headers of the Zotero items list",
+      "min_zotero_version": "10.0",
+      "max_zotero_version": "10.*",
+      "update_url": "https://github.com/burakadeveci/zotero-column-filters/releases/download/release/update.json",
+      "parse_success": true
+    },
+    {
+      "tag": "release",
+      "published_at": "2026-12-16T08:57:52Z",
+      "xpi_asset_id": 0,
+      "xpi_name": "",
+      "xpi_download_url": "",
+      "parse_success": false,
+      "parse_error": "No XPI found or parse failed"
+    },
+    {
+      "tag": "v0.2.2",
+      "published_at": "2026-12-19T12:40:11Z",
+      "xpi_asset_id": 905930727,
+      "xpi_name": "column-filters.xpi",
+      "xpi_download_url": "https://github.com/burakadeveci/zotero-column-filters/releases/download/v0.2.2/column-filters.xpi",
+      "addon_id": "column-filters@burakadeveci.github.io",
+      "addon_name": "Column Filters",
+      "addon_version": "0.2.2",
+      "addon_description": "Excel-style filters in the column headers of the Zotero items list",
+      "min_zotero_version": "10.0",
+      "max_zotero_version": "10.*",
+      "update_url": "https://github.com/burakadeveci/zotero-column-filters/releases/download/release/update.json",
+      "parse_success": true
+    }
+  ]
+}

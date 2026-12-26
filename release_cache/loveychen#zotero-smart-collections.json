@@ -1,0 +1,35 @@
+{
+  "enrichment": {
+    "zh": "智能分组插件，基于BM25与LLM自动推荐并归档文献至集合。",
+    "en": "Two-stage smart collection governance and hybrid BM25 + LLM filing plugin for Zotero 8–11. Automatically recommends and files items into collections using dual-channel bilingual BM25 and OpenAI-compatible LLMs, with cold-start governance, real-time side-pane preview, multi-device sync via Zotero notes, and tiered confidence gating.",
+    "tags": [
+      "metadata",
+      "utility"
+    ],
+    "major": 0
+  },
+  "download_stats": {
+    "total_downloads": 18,
+    "recent_downloads_180d": 18,
+    "latest_release_at": "2026-12-23T08:02:17Z",
+    "oldest_release_at": "2026-12-23T08:02:17Z"
+  },
+  "last_checked": "2026-12-26T01:11:34.471826+00:00",
+  "checked_releases": [
+    {
+      "tag": "v0.9.2",
+      "published_at": "2026-12-23T08:02:17Z",
+      "xpi_asset_id": 926648193,
+      "xpi_name": "zotero-smart-collections-0.9.2.xpi",
+      "xpi_download_url": "https://github.com/loveychen/zotero-smart-collections/releases/download/v0.9.2/zotero-smart-collections-0.9.2.xpi",
+      "addon_id": "smart-collections@loveychen.github.io",
+      "addon_name": "Zotero Smart Collections",
+      "addon_version": "0.9.2",
+      "addon_description": "Automatic smart collection recommendation and filing for Zotero powered by dual-channel bilingual BM25 and OpenAI-compatible LLMs.",
+      "min_zotero_version": "8.0",
+      "max_zotero_version": "11.*",
+      "update_url": "https://github.com/loveychen/zotero-smart-collections/releases/latest/download/update.json",
+      "parse_success": true
+    }
+  ]
+}

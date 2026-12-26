@@ -1,0 +1,49 @@
+{
+  "enrichment": {
+    "zh": "在Zotero文献列表中显示可排序的FWCI、引用百分位和被引次数，提供引用影响力面板与CSV导出。",
+    "en": "Zotero add-on that shows field-weighted citation impact (FWCI), citation percentile, and citation counts as sortable library columns, plus a citation impact panel and CSV export of selected papers.",
+    "tags": [
+      "metadata"
+    ],
+    "major": 1
+  },
+  "download_stats": {
+    "total_downloads": 33,
+    "recent_downloads_180d": 33,
+    "latest_release_at": "2026-12-23T00:18:58Z",
+    "oldest_release_at": "2026-12-22T19:25:51Z"
+  },
+  "last_checked": "2026-12-23T03:25:31.153395+00:00",
+  "checked_releases": [
+    {
+      "tag": "v1.0.1",
+      "published_at": "2026-12-23T00:18:58Z",
+      "xpi_asset_id": 924744390,
+      "xpi_name": "zotero-fwci.xpi",
+      "xpi_download_url": "https://github.com/founden-bot/zotero-fwci/releases/download/v1.0.1/zotero-fwci.xpi",
+      "addon_id": "fwci@frontierresearch.co",
+      "addon_name": "FWCI for Zotero, by Frontier",
+      "addon_version": "1.0.1",
+      "addon_description": "Field-weighted citation impact, citation percentile and citations by others for every paper in your library.",
+      "min_zotero_version": "9.0",
+      "max_zotero_version": "11.*",
+      "update_url": "https://frontierresearch.co/zotero/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-22T19:25:51Z",
+      "xpi_asset_id": 923493845,
+      "xpi_name": "zotero-fwci.xpi",
+      "xpi_download_url": "https://github.com/founden-bot/zotero-fwci/releases/download/v1.0.0/zotero-fwci.xpi",
+      "addon_id": "fwci@frontierresearch.co",
+      "addon_name": "FWCI for Zotero, by Frontier",
+      "addon_version": "1.0.0",
+      "addon_description": "Field-weighted citation impact, citation percentile and citations by others for every paper in your library.",
+      "min_zotero_version": "9.0",
+      "max_zotero_version": "11.*",
+      "update_url": "https://frontierresearch.co/zotero/updates.json",
+      "parse_success": true
+    }
+  ]
+}
