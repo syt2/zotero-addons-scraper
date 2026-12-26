@@ -1,0 +1,65 @@
+{
+  "enrichment": {
+    "zh": "在Zotero中查看arXiv论文的摘要、代码链接及HypePaper完整分析。",
+    "en": "For an arXiv paper in your library, the item pane shows a short summary, a link to its code, and a link to the full analysis on HypePaper. The section is hidden for items without an arXiv number. Nothing is sent until you click Turn on, after which only the arXiv number and your Zotero language (if Chinese, Japanese, or Korean) are sent to api.hypepaper.app. Free, no account needed.",
+    "tags": [
+      "ai",
+      "integration"
+    ],
+    "major": 1
+  },
+  "download_stats": {
+    "total_downloads": 21,
+    "recent_downloads_180d": 21,
+    "latest_release_at": "2026-12-24T20:58:02Z",
+    "oldest_release_at": "2026-12-24T17:29:48Z"
+  },
+  "last_checked": "2026-12-26T01:12:08.363630+00:00",
+  "checked_releases": [
+    {
+      "tag": "v1.0.2",
+      "published_at": "2026-12-24T20:58:02Z",
+      "xpi_asset_id": 936730683,
+      "xpi_name": "hypepaper-zotero-1.0.2.xpi",
+      "xpi_download_url": "https://github.com/ca1773130n/hypepaper-zotero/releases/download/v1.0.2/hypepaper-zotero-1.0.2.xpi",
+      "addon_id": "zotero@hypepaper.app",
+      "addon_name": "HypePaper: paper summary and code",
+      "addon_version": "1.0.2",
+      "addon_description": "For an arXiv paper in your library: what it does in one sentence, its code, and a link to its full analysis on HypePaper.",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "11.*",
+      "update_url": "https://raw.githubusercontent.com/ca1773130n/hypepaper-zotero/main/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v1.0.1",
+      "published_at": "2026-12-24T19:30:04Z",
+      "xpi_asset_id": 936370476,
+      "xpi_name": "hypepaper-zotero-1.0.1.xpi",
+      "xpi_download_url": "https://github.com/ca1773130n/hypepaper-zotero/releases/download/v1.0.1/hypepaper-zotero-1.0.1.xpi",
+      "addon_id": "zotero@hypepaper.app",
+      "addon_name": "HypePaper: paper summary and code",
+      "addon_version": "1.0.1",
+      "addon_description": "For an arXiv paper in your library: what it does in one sentence, its code, and a link to its full analysis on HypePaper.",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "11.*",
+      "update_url": "https://raw.githubusercontent.com/ca1773130n/hypepaper-zotero/main/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-24T17:29:48Z",
+      "xpi_asset_id": 935834407,
+      "xpi_name": "hypepaper-zotero-1.0.0.xpi",
+      "xpi_download_url": "https://github.com/ca1773130n/hypepaper-zotero/releases/download/v1.0.0/hypepaper-zotero-1.0.0.xpi",
+      "addon_id": "zotero@hypepaper.app",
+      "addon_name": "HypePaper: paper summary and code",
+      "addon_version": "1.0.0",
+      "addon_description": "For an arXiv paper in your library: what it does in one sentence, its code, and a link to its full analysis on HypePaper.",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "11.*",
+      "update_url": "https://raw.githubusercontent.com/ca1773130n/hypepaper-zotero/main/updates.json",
+      "parse_success": true
+    }
+  ]
+}
