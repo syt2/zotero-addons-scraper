@@ -1,0 +1,34 @@
+{
+  "enrichment": {
+    "zh": "在 Zotero 笔记正文和表格中离线自动预览 LaTeX 公式，点击公式可编辑源码；预览不改写笔记，同步和导出保留原始文本。",
+    "en": "Automatically previews LaTeX formulas offline in Zotero note bodies and tables. Click a formula to edit its source; previews do not rewrite notes, and sync and export keep the original text.",
+    "tags": [
+      "notes"
+    ],
+    "major": 1
+  },
+  "download_stats": {
+    "total_downloads": 22,
+    "recent_downloads_180d": 22,
+    "latest_release_at": "2026-12-27T07:16:03Z",
+    "oldest_release_at": "2026-12-27T07:16:03Z"
+  },
+  "last_checked": "2026-12-28T16:13:39.959247+00:00",
+  "checked_releases": [
+    {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-27T07:16:03Z",
+      "xpi_asset_id": 950892386,
+      "xpi_name": "tex-lens-1.0.0.xpi",
+      "xpi_download_url": "https://github.com/HuNeedHelp/zotero-tex-lens/releases/download/v1.0.0/tex-lens-1.0.0.xpi",
+      "addon_id": "tex-lens@huneedhelp.github.io",
+      "addon_name": "TeX Lens · 笔记公式预览",
+      "addon_version": "1.0.0",
+      "addon_description": "Automatically preview LaTeX in Zotero notes. Click a formula to edit its source. 离线原位预览笔记中的 LaTeX 公式。",
+      "min_zotero_version": "10.0.11",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://github.com/HuNeedHelp/zotero-tex-lens/releases/latest/download/updates.json",
+      "parse_success": true
+    }
+  ]
+}

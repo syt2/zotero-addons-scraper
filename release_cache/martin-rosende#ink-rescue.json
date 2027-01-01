@@ -1,0 +1,35 @@
+{
+  "enrichment": {
+    "zh": "为Zotero 11的PDF创建副本，预览外部应用的手写笔迹，并将受支持的笔迹转换为可编辑的Zotero注释，原文件不变。",
+    "en": "Creates a separate editable copy of a PDF in Zotero, previews pen strokes from other PDF apps, and converts supported marks into editable Zotero annotations. The original file is not changed; the copy is stored in Zotero.",
+    "tags": [
+      "reader",
+      "attachment"
+    ],
+    "major": 0
+  },
+  "download_stats": {
+    "total_downloads": 23,
+    "recent_downloads_180d": 23,
+    "latest_release_at": "2026-12-25T17:09:25Z",
+    "oldest_release_at": "2026-12-25T17:09:25Z"
+  },
+  "last_checked": "2026-12-30T02:21:14.668995+00:00",
+  "checked_releases": [
+    {
+      "tag": "v0.4.3",
+      "published_at": "2026-12-25T17:09:25Z",
+      "xpi_asset_id": 941759319,
+      "xpi_name": "ink-rescue-0.4.3.xpi",
+      "xpi_download_url": "https://github.com/martin-rosende/ink-rescue/releases/download/v0.4.3/ink-rescue-0.4.3.xpi",
+      "addon_id": "ink-rescue@martin-rosende.github.io",
+      "addon_name": "Ink Rescue",
+      "addon_version": "0.4.3",
+      "addon_description": "Preview PDF pen strokes and turn supported marks into editable Zotero annotations on a separate copy.",
+      "min_zotero_version": "11.0",
+      "max_zotero_version": "11.*",
+      "update_url": "https://raw.githubusercontent.com/martin-rosende/ink-rescue/main/updates.json",
+      "parse_success": true
+    }
+  ]
+}

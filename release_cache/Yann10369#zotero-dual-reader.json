@@ -1,0 +1,35 @@
+{
+  "enrichment": {
+    "zh": "在 Zotero 10 中把已打开的 PDF 标签拖到阅读区左侧或右侧，即可并排对照两份 PDF；两侧独立滚动、共用工具栏，可拖动分隔线调整宽度或双击恢复等宽。",
+    "en": "Drag an open PDF tab onto the left or right side of the reading area in Zotero 10 to view two PDFs side by side. Each side scrolls independently and shares the toolbar. Drag the divider to resize, double-click it to restore equal widths, or use View > Swap Left and Right Documents. Press Ctrl+\\ to leave split view.",
+    "tags": [
+      "reader",
+      "interface"
+    ],
+    "major": 1
+  },
+  "download_stats": {
+    "total_downloads": 31,
+    "recent_downloads_180d": 31,
+    "latest_release_at": "2026-12-26T10:48:23Z",
+    "oldest_release_at": "2026-12-26T10:48:23Z"
+  },
+  "last_checked": "2026-12-26T15:10:28.137072+00:00",
+  "checked_releases": [
+    {
+      "tag": "v1.2.4",
+      "published_at": "2026-12-26T10:48:23Z",
+      "xpi_asset_id": 945907151,
+      "xpi_name": "zotero-dual-reader.xpi",
+      "xpi_download_url": "https://github.com/Yann10369/zotero-dual-reader/releases/download/v1.2.4/zotero-dual-reader.xpi",
+      "addon_id": "side-by-side@local.zotero",
+      "addon_name": "书页 · 双文档分屏",
+      "addon_version": "1.2.4",
+      "addon_description": "拖动两个 PDF 标签即可左右对照阅读。独立翻页、共用工具栏，拖动分隔线调整宽度。",
+      "min_zotero_version": "10.0",
+      "max_zotero_version": "10.*",
+      "update_url": "https://github.com/Yann10369/zotero-dual-reader/releases/latest/download/update.json",
+      "parse_success": true
+    }
+  ]
+}

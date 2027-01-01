@@ -1,0 +1,95 @@
+{
+  "enrichment": {
+    "zh": "在 Zotero 中听读 PDF，同步显示翻译，支持划词查词、句子结构分析和本地词典。",
+    "en": "Listen to PDFs in Zotero with synchronized translations, word lookup, sentence structure analysis, and local dictionary support.",
+    "tags": [
+      "reader",
+      "notes"
+    ],
+    "major": 2
+  },
+  "download_stats": {
+    "total_downloads": 62,
+    "recent_downloads_180d": 62,
+    "latest_release_at": "2026-12-26T16:52:28Z",
+    "oldest_release_at": "2026-12-26T06:39:26Z"
+  },
+  "last_checked": "2026-12-26T19:00:36.788269+00:00",
+  "checked_releases": [
+    {
+      "tag": "v2.0.0",
+      "published_at": "2026-12-26T14:42:43Z",
+      "xpi_asset_id": 946951133,
+      "xpi_name": "Zotero-EchoRead-2.0.0.xpi",
+      "xpi_download_url": "https://github.com/pasiooooo/zotero-echoRead/releases/download/v2.0.0/Zotero-EchoRead-2.0.0.xpi",
+      "addon_id": "listening4reading@local",
+      "addon_name": "Zotero EchoRead",
+      "addon_version": "2.0.0",
+      "addon_description": "Listen to PDFs with synced translations. Select text to look up words or explore sentence structure.",
+      "min_zotero_version": "10.0.7",
+      "max_zotero_version": "11.*",
+      "update_url": "https://raw.githubusercontent.com/pasiooooo/zotero-echoRead/main/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v1.5.2",
+      "published_at": "2026-12-26T07:16:29Z",
+      "xpi_asset_id": 945054860,
+      "xpi_name": "Zotero-EchoRead-1.5.2.xpi",
+      "xpi_download_url": "https://github.com/pasiooooo/zotero-echoRead/releases/download/v1.5.2/Zotero-EchoRead-1.5.2.xpi",
+      "addon_id": "listening4reading@local",
+      "addon_name": "Zotero EchoRead",
+      "addon_version": "1.5.2",
+      "addon_description": "Listen to PDFs with synced translations. Select text to look up words or explore sentence structure.",
+      "min_zotero_version": "10.0.7",
+      "max_zotero_version": "11.*",
+      "update_url": "https://raw.githubusercontent.com/pasiooooo/zotero-echoRead/main/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v1.5.1",
+      "published_at": "2026-12-26T06:39:26Z",
+      "xpi_asset_id": 944925708,
+      "xpi_name": "Zotero-EchoRead-1.5.1.xpi",
+      "xpi_download_url": "https://github.com/pasiooooo/zotero-echoRead/releases/download/v1.5.1/Zotero-EchoRead-1.5.1.xpi",
+      "addon_id": "listening4reading@local",
+      "addon_name": "Zotero EchoRead",
+      "addon_version": "1.5.1",
+      "addon_description": "在 Zotero PDF 阅读器中逐句听读、划词翻译和分析句子结构。Read aloud, translate selections and explore sentence structure in Zotero PDFs.",
+      "min_zotero_version": "10.0.7",
+      "max_zotero_version": "11.*",
+      "update_url": "https://raw.githubusercontent.com/pasiooooo/zotero-echoRead/main/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v2.0.2",
+      "published_at": "2026-12-26T16:52:28Z",
+      "xpi_asset_id": 947538101,
+      "xpi_name": "Zotero-EchoRead-2.0.2.xpi",
+      "xpi_download_url": "https://github.com/pasiooooo/zotero-echoRead/releases/download/v2.0.2/Zotero-EchoRead-2.0.2.xpi",
+      "addon_id": "listening4reading@local",
+      "addon_name": "Zotero EchoRead",
+      "addon_version": "2.0.2",
+      "addon_description": "Listen to PDFs with synced translations. Select text to look up words or explore sentence structure.",
+      "min_zotero_version": "10.0.7",
+      "max_zotero_version": "11.*",
+      "update_url": "https://raw.githubusercontent.com/pasiooooo/zotero-echoRead/main/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v2.0.1",
+      "published_at": "2026-12-26T16:26:07Z",
+      "xpi_asset_id": 947418403,
+      "xpi_name": "Zotero-EchoRead-2.0.1.xpi",
+      "xpi_download_url": "https://github.com/pasiooooo/zotero-echoRead/releases/download/v2.0.1/Zotero-EchoRead-2.0.1.xpi",
+      "addon_id": "listening4reading@local",
+      "addon_name": "Zotero EchoRead",
+      "addon_version": "2.0.1",
+      "addon_description": "Listen to PDFs with synced translations. Select text to look up words or explore sentence structure.",
+      "min_zotero_version": "10.0.7",
+      "max_zotero_version": "11.*",
+      "update_url": "https://raw.githubusercontent.com/pasiooooo/zotero-echoRead/main/updates.json",
+      "parse_success": true
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "enrichment": {
+    "zh": "在 Zotero 的 PDF 阅读器中点击引文可预览摘要、跳转参考文献、查看相关文献并保存 arXiv PDF 到分类，可选本地 AI 生成大纲与摘要。",
+    "en": "Click citations in Zotero's PDF reader to preview abstracts, jump to bibliography entries, view citation counts and related works, format citations, save arXiv PDFs to collections, and optionally generate outlines and summaries with a local AI model.",
+    "tags": [
+      "ai",
+      "reader"
+    ],
+    "major": 0
+  },
+  "download_stats": {
+    "total_downloads": 73,
+    "recent_downloads_180d": 73,
+    "latest_release_at": "2026-12-27T04:46:49Z",
+    "oldest_release_at": "2026-12-27T04:09:25Z"
+  },
+  "last_checked": "2026-12-28T16:12:51.122507+00:00",
+  "checked_releases": [
+    {
+      "tag": "v0.2.1",
+      "published_at": "2026-12-27T04:46:49Z",
+      "xpi_asset_id": 950353488,
+      "xpi_name": "citepeek-0.2.1.xpi",
+      "xpi_download_url": "https://github.com/MehrabHamidi99/zotero-citepeek/releases/download/v0.2.1/citepeek-0.2.1.xpi",
+      "addon_id": "citepeek@mehrabhamidi99.github.io",
+      "addon_name": "CitePeek",
+      "addon_version": "0.2.1",
+      "addon_description": "Preview references in the PDF reader and save papers to Zotero collections.",
+      "min_zotero_version": "6.0",
+      "max_zotero_version": "11.*",
+      "update_url": "https://github.com/MehrabHamidi99/zotero-citepeek/releases/latest/download/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.2.0",
+      "published_at": "2026-12-27T04:31:19Z",
+      "xpi_asset_id": 950299684,
+      "xpi_name": "citepeek-0.2.0.xpi",
+      "xpi_download_url": "https://github.com/MehrabHamidi99/zotero-citepeek/releases/download/v0.2.0/citepeek-0.2.0.xpi",
+      "addon_id": "citepeek@mehrabhamidi99.github.io",
+      "addon_name": "CitePeek",
+      "addon_version": "0.2.0",
+      "addon_description": "Preview references in the PDF reader and save papers to Zotero collections.",
+      "min_zotero_version": "6.0",
+      "max_zotero_version": "11.*",
+      "update_url": "https://github.com/MehrabHamidi99/zotero-citepeek/releases/latest/download/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v0.1.0",
+      "published_at": "2026-12-27T04:09:25Z",
+      "xpi_asset_id": 950179030,
+      "xpi_name": "citepeek-0.1.0.xpi",
+      "xpi_download_url": "https://github.com/MehrabHamidi99/zotero-citepeek/releases/download/v0.1.0/citepeek-0.1.0.xpi",
+      "addon_id": "citepeek@mehrabhamidi99.github.io",
+      "addon_name": "CitePeek",
+      "addon_version": "0.1.0",
+      "addon_description": "Click citations in Zotero PDFs to preview, explore, cite and save papers. Read section outlines and follow figures without losing your place.",
+      "min_zotero_version": "10.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://github.com/MehrabHamidi99/zotero-citepeek/releases/latest/download/updates.json",
+      "parse_success": true
+    }
+  ]
+}

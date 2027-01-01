@@ -1,0 +1,35 @@
+{
+  "enrichment": {
+    "zh": "用户可向 AI 代理询问所选 Zotero 条目、馆藏或研究问题，答案保存为带来源链接的笔记，并可查找相关作品。",
+    "en": "Lets users ask an AI agent about selected Zotero items, a collection, or a research question; answers are saved as notes with links to sources. Also finds related works.",
+    "tags": [
+      "ai",
+      "notes"
+    ],
+    "major": 1
+  },
+  "download_stats": {
+    "total_downloads": 15,
+    "recent_downloads_180d": 15,
+    "latest_release_at": "2026-12-30T07:36:28Z",
+    "oldest_release_at": "2026-12-30T07:36:28Z"
+  },
+  "last_checked": "2026-12-31T14:06:06.831494+00:00",
+  "checked_releases": [
+    {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-30T07:36:28Z",
+      "xpi_asset_id": 970187506,
+      "xpi_name": "automatio.xpi",
+      "xpi_download_url": "https://github.com/automatio-co/automatio-zotero/releases/download/v1.0.0/automatio.xpi",
+      "addon_id": "zotero@automatio.ai",
+      "addon_name": "Automatio",
+      "addon_version": "1.0.0",
+      "addon_description": "Ask an AI agent about the items in your library, find related work and research a question. The answer becomes a note with links to its sources.",
+      "min_zotero_version": "8.0",
+      "max_zotero_version": "11.*",
+      "update_url": "https://raw.githubusercontent.com/automatio-co/automatio-zotero/main/updates.json",
+      "parse_success": true
+    }
+  ]
+}

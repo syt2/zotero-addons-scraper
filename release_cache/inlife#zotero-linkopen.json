@@ -1,0 +1,35 @@
+{
+  "enrichment": {
+    "zh": "为 Zotero 条目复制可在 Slack、Notion、GitHub 和电子邮件中点击的 LinkOpen 链接；支持多选，每行一个。",
+    "en": "Copy a link to a Zotero item that can be pasted into Slack, Notion, GitHub, and email. Right-click one or more items and choose Copy LinkOpen Link; multiple items produce one link per line.",
+    "tags": [
+      "integration",
+      "utility"
+    ],
+    "major": 1
+  },
+  "download_stats": {
+    "total_downloads": 19,
+    "recent_downloads_180d": 19,
+    "latest_release_at": "2026-12-29T21:30:16Z",
+    "oldest_release_at": "2026-12-29T21:30:16Z"
+  },
+  "last_checked": "2026-12-30T02:22:09.138762+00:00",
+  "checked_releases": [
+    {
+      "tag": "v1.0.0",
+      "published_at": "2026-12-29T21:30:16Z",
+      "xpi_asset_id": 967597114,
+      "xpi_name": "zotero-linkopen.xpi",
+      "xpi_download_url": "https://github.com/inlife/zotero-linkopen/releases/download/v1.0.0/zotero-linkopen.xpi",
+      "addon_id": "linkopen@linkopen.app",
+      "addon_name": "LinkOpen",
+      "addon_version": "1.0.0",
+      "addon_description": "Copy a link to a Zotero item that stays clickable in Slack, Notion, GitHub and email.",
+      "min_zotero_version": "8.0",
+      "max_zotero_version": "11.*",
+      "update_url": "https://github.com/inlife/zotero-linkopen/releases/latest/download/update.json",
+      "parse_success": true
+    }
+  ]
+}
