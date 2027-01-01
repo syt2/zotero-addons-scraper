@@ -1,0 +1,140 @@
+{
+  "enrichment": {
+    "zh": "Zotero 插件，提供本地 AI 论文精读、保留公式的双语 PDF 翻译、期刊指标显示、Obsidian 同步与 Word/LaTeX 导出。",
+    "en": "A Zotero add-on offering local AI paper reading, bilingual PDF translation that preserves formulas, journal metric display, Obsidian sync, and Word/LaTeX export.",
+    "tags": [
+      "ai",
+      "integration"
+    ],
+    "major": 5
+  },
+  "download_stats": {
+    "total_downloads": 50,
+    "recent_downloads_180d": 50,
+    "latest_release_at": "2026-12-31T03:36:57Z",
+    "oldest_release_at": "2026-12-29T05:42:40Z"
+  },
+  "last_checked": "2026-12-31T03:49:04.649904+00:00",
+  "checked_releases": [
+    {
+      "tag": "v4.6.0",
+      "published_at": "2026-12-28T07:38:09Z",
+      "xpi_asset_id": 956975587,
+      "xpi_name": "zotero-assistant.xpi",
+      "xpi_download_url": "https://github.com/hesperos-lab/zotero-assistant/releases/download/v4.6.0/zotero-assistant.xpi",
+      "addon_id": "assistant@zotero-assistant.org",
+      "addon_name": "Zotero Assistant",
+      "addon_version": "4.6.0",
+      "addon_description": "运行在 Zotero 内的无感多智能体学术协作系统与文献精读助手 (Claude / Codex / AntiGravity)",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "*",
+      "update_url": "https://app-1441920198.cos.accelerate.myqcloud.com/zotero-assistant/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v4.5.6",
+      "published_at": "2026-12-27T07:49:00Z",
+      "xpi_asset_id": 951010213,
+      "xpi_name": "zotero-assistant.xpi",
+      "xpi_download_url": "https://github.com/hesperos-lab/zotero-assistant/releases/download/v4.5.6/zotero-assistant.xpi",
+      "addon_id": "assistant@zotero-assistant.org",
+      "addon_name": "Zotero Assistant",
+      "addon_version": "4.5.6",
+      "addon_description": "运行在 Zotero 内的无感多智能体学术协作系统与文献精读助手 (Claude / Codex / AntiGravity)",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "*",
+      "update_url": "https://app-1441920198.cos.accelerate.myqcloud.com/zotero-assistant/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v4.5.5",
+      "published_at": "2026-12-26T10:10:13Z",
+      "xpi_asset_id": 945749460,
+      "xpi_name": "zotero-assistant.xpi",
+      "xpi_download_url": "https://github.com/hesperos-lab/zotero-assistant/releases/download/v4.5.5/zotero-assistant.xpi",
+      "addon_id": "assistant@zotero-assistant.org",
+      "addon_name": "Zotero Assistant",
+      "addon_version": "4.5.5",
+      "addon_description": "运行在 Zotero 内的无感多智能体学术协作系统与文献精读助手 (Claude / Codex / AntiGravity)",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "*",
+      "update_url": "https://app-1441920198.cos.accelerate.myqcloud.com/zotero-assistant/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v4.5.4",
+      "published_at": "2026-12-26T07:15:29Z",
+      "xpi_asset_id": 945052289,
+      "xpi_name": "zotero-assistant.xpi",
+      "xpi_download_url": "https://github.com/hesperos-lab/zotero-assistant/releases/download/v4.5.4/zotero-assistant.xpi",
+      "addon_id": "assistant@zotero-assistant.org",
+      "addon_name": "Zotero Assistant",
+      "addon_version": "4.5.4",
+      "addon_description": "运行在 Zotero 内的无感多智能体学术协作系统与文献精读助手 (Claude / Codex / AntiGravity)",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "*",
+      "update_url": "https://app-1441920198.cos.accelerate.myqcloud.com/zotero-assistant/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v4.5.3",
+      "published_at": "2026-12-26T06:06:45Z",
+      "xpi_asset_id": 944800640,
+      "xpi_name": "zotero-assistant.xpi",
+      "xpi_download_url": "https://github.com/hesperos-lab/zotero-assistant/releases/download/v4.5.3/zotero-assistant.xpi",
+      "addon_id": "assistant@zotero-assistant.org",
+      "addon_name": "Zotero Assistant",
+      "addon_version": "4.5.3",
+      "addon_description": "运行在 Zotero 内的无感多智能体学术协作系统与文献精读助手 (Claude / Codex / AntiGravity)",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "*",
+      "update_url": "https://app-1441920198.cos.accelerate.myqcloud.com/zotero-assistant/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v5.0.0",
+      "published_at": "2026-12-29T05:42:40Z",
+      "xpi_asset_id": 970576830,
+      "xpi_name": "zotero-assistant.xpi",
+      "xpi_download_url": "https://github.com/hesperos-lab/zotero-assistant/releases/download/v5.0.0/zotero-assistant.xpi",
+      "addon_id": "assistant@zotero-assistant.org",
+      "addon_name": "Zotero Assistant",
+      "addon_version": "5.0.1",
+      "addon_description": "Zotero 7–11 全能本地科研工作台：期刊指标、多智能体精读、双语 PDF、去重/OA/撤稿体检、24套 Obsidian 模板与一键导出 Word/LaTeX",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "*",
+      "update_url": "https://github.com/hesperos-lab/zotero-assistant/releases/latest/download/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v5.0.1",
+      "published_at": "2026-12-30T14:33:16Z",
+      "xpi_asset_id": 972183518,
+      "xpi_name": "zotero-assistant.xpi",
+      "xpi_download_url": "https://github.com/hesperos-lab/zotero-assistant/releases/download/v5.0.1/zotero-assistant.xpi",
+      "addon_id": "assistant@zotero-assistant.org",
+      "addon_name": "Zotero Assistant",
+      "addon_version": "5.0.1",
+      "addon_description": "Zotero 7–11 全能本地科研工作台：期刊指标、多智能体精读、双语 PDF、去重/OA/撤稿体检、24套 Obsidian 模板与一键导出 Word/LaTeX",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "*",
+      "update_url": "https://github.com/hesperos-lab/zotero-assistant/releases/latest/download/updates.json",
+      "parse_success": true
+    },
+    {
+      "tag": "v5.0.2",
+      "published_at": "2026-12-31T03:36:57Z",
+      "xpi_asset_id": 975727108,
+      "xpi_name": "zotero-assistant.xpi",
+      "xpi_download_url": "https://github.com/hesperos-lab/zotero-assistant/releases/download/v5.0.2/zotero-assistant.xpi",
+      "addon_id": "assistant@zotero-assistant.org",
+      "addon_name": "Zotero Assistant",
+      "addon_version": "5.0.2",
+      "addon_description": "Zotero 7–11 全能本地科研工作台：期刊指标、多智能体精读、双语 PDF、去重/OA/撤稿体检、24套 Obsidian 模板与一键导出 Word/LaTeX",
+      "min_zotero_version": "7.0",
+      "max_zotero_version": "*",
+      "update_url": "https://github.com/hesperos-lab/zotero-assistant/releases/latest/download/updates.json",
+      "parse_success": true
+    }
+  ]
+}

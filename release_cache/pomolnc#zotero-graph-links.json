@@ -1,0 +1,35 @@
+{
+  "enrichment": {
+    "zh": "从 Zotero 条目生成引用与被引关联图谱，提供条目面板列表、缩略图与全库总览，支持多种布局。",
+    "en": "Generate a Connected Papers-style related-paper graph from a Zotero item. Fetch references and citations, compute approximate co-citation and bibliographic coupling, and mark items as in-library, possibly in-library, or not in library. Add a context-menu action, item-pane citation lists and thumbnail graph, and an offline whole-library overview graph. Supports force-directed, radial, and timeline layouts; OpenAlex and Semantic Scholar sources; configurable caching and limits.",
+    "tags": [
+      "metadata",
+      "interface"
+    ],
+    "major": 0
+  },
+  "download_stats": {
+    "total_downloads": 12,
+    "recent_downloads_180d": 12,
+    "latest_release_at": "2026-12-30T15:10:15Z",
+    "oldest_release_at": "2026-12-30T15:10:15Z"
+  },
+  "last_checked": "2026-12-31T14:05:34.032453+00:00",
+  "checked_releases": [
+    {
+      "tag": "v0.6.0",
+      "published_at": "2026-12-30T15:10:15Z",
+      "xpi_asset_id": 972367805,
+      "xpi_name": "zotero-graph-0.6.0.xpi",
+      "xpi_download_url": "https://github.com/pomolnc/zotero-graph-links/releases/download/v0.6.0/zotero-graph-0.6.0.xpi",
+      "addon_id": "zotero-graph-links@pomolnc",
+      "addon_name": "Zotero Graph Links",
+      "addon_version": "0.6.0",
+      "addon_description": "Generate a Connected Papers-style related-paper graph from a Zotero item.",
+      "min_zotero_version": "10.0",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://github.com/pomolnc/zotero-graph-links/releases/latest/download/update.json",
+      "parse_success": true
+    }
+  ]
+}

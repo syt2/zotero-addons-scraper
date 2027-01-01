@@ -1,0 +1,125 @@
+{
+  "enrichment": {
+    "zh": "在Zotero中提供对照与划词翻译、论文问答、阅读笔记、文献阅读进度面板及阅读模式，并可选小猫陪读。",
+    "en": "Adds paragraph-by-paragraph and selection translation, paper Q&A with page-linked answers, reading notes saved as Zotero notes with Markdown import/export, a library panel for reading status, ratings, tags and annotations, a clean Reading Mode, and an optional cat companion.",
+    "tags": [
+      "ai",
+      "reader"
+    ],
+    "major": 0
+  },
+  "download_stats": {
+    "total_downloads": 142,
+    "recent_downloads_180d": 142,
+    "latest_release_at": "2026-12-29T03:58:53Z",
+    "oldest_release_at": "2026-12-20T10:16:37Z"
+  },
+  "last_checked": "2026-12-29T12:51:06.651780+00:00",
+  "checked_releases": [
+    {
+      "tag": "reader-kit-v0.4.0",
+      "published_at": "2026-12-28T11:45:14Z",
+      "xpi_asset_id": 958136976,
+      "xpi_name": "reader-kit.xpi",
+      "xpi_download_url": "https://github.com/holamochi/ReaderKit/releases/download/reader-kit-v0.4.0/reader-kit.xpi",
+      "addon_id": "reader-kit@local",
+      "addon_name": "Reader Kit",
+      "addon_version": "0.4.0",
+      "addon_description": "Read papers with translation, chat, notes and a clean Reading Mode.",
+      "min_zotero_version": "10.0.11",
+      "max_zotero_version": "11.*",
+      "update_url": "https://raw.githubusercontent.com/holamochi/ReaderKit/main/updates/reader-kit.json",
+      "parse_success": true
+    },
+    {
+      "tag": "reader-kit-v0.3.1",
+      "published_at": "2026-12-25T09:38:42Z",
+      "xpi_asset_id": 939781788,
+      "xpi_name": "reader-kit.xpi",
+      "xpi_download_url": "https://github.com/holamochi/ReaderKit/releases/download/reader-kit-v0.3.1/reader-kit.xpi",
+      "addon_id": "reader-kit@local",
+      "addon_name": "Reader Kit",
+      "addon_version": "0.3.1",
+      "addon_description": "Read papers with translation, chat, notes and a clean Reading Mode.",
+      "min_zotero_version": "10.0.11",
+      "max_zotero_version": "11.*",
+      "update_url": "https://raw.githubusercontent.com/holamochi/ReaderKit/main/updates/reader-kit.json",
+      "parse_success": true
+    },
+    {
+      "tag": "reader-kit-v0.3.0",
+      "published_at": "2026-12-24T12:58:56Z",
+      "xpi_asset_id": 934538538,
+      "xpi_name": "reader-kit.xpi",
+      "xpi_download_url": "https://github.com/holamochi/ReaderKit/releases/download/reader-kit-v0.3.0/reader-kit.xpi",
+      "addon_id": "reader-kit@local",
+      "addon_name": "Reader Kit",
+      "addon_version": "0.3.0",
+      "addon_description": "Read papers with translation, chat, notes and a clean Reading Mode.",
+      "min_zotero_version": "10.0.11",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://raw.githubusercontent.com/holamochi/ReaderKit/main/updates/reader-kit.json",
+      "parse_success": true
+    },
+    {
+      "tag": "reader-kit-v0.2.0",
+      "published_at": "2026-12-23T03:56:04Z",
+      "xpi_asset_id": 925622147,
+      "xpi_name": "reader-kit.xpi",
+      "xpi_download_url": "https://github.com/holamochi/ReaderKit/releases/download/reader-kit-v0.2.0/reader-kit.xpi",
+      "addon_id": "reader-kit@local",
+      "addon_name": "Reader Kit",
+      "addon_version": "0.2.0",
+      "addon_description": "Read papers with translation, chat, notes and a clean Reading Mode.",
+      "min_zotero_version": "10.0.11",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://raw.githubusercontent.com/holamochi/awesome-zotero-plugin/main/updates/reader-kit.json",
+      "parse_success": true
+    },
+    {
+      "tag": "reader-patches-v0.1.0",
+      "published_at": "2026-12-22T12:57:51Z",
+      "xpi_asset_id": 921639989,
+      "xpi_name": "reader-patches.xpi",
+      "xpi_download_url": "https://github.com/holamochi/ReaderKit/releases/download/reader-patches-v0.1.0/reader-patches.xpi",
+      "addon_id": "reader-patches@local",
+      "addon_name": "Reader Patches",
+      "addon_version": "0.1.0",
+      "addon_description": "Small repairs for Zotero PDF Reading Mode: line numbers, broken paragraphs, captions and image zoom.",
+      "min_zotero_version": "10.0.11",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://raw.githubusercontent.com/holamochi/awesome-zotero-plugin/main/updates/reader-patches.json",
+      "parse_success": true
+    },
+    {
+      "tag": "reader-word-spacing-v1.0.1",
+      "published_at": "2026-12-20T10:16:37Z",
+      "xpi_asset_id": 910094601,
+      "xpi_name": "reader-word-spacing.xpi",
+      "xpi_download_url": "https://github.com/holamochi/ReaderKit/releases/download/reader-word-spacing-v1.0.1/reader-word-spacing.xpi",
+      "addon_id": "reader-word-spacing@local",
+      "addon_name": "Reader Word Spacing",
+      "addon_version": "1.0.1",
+      "addon_description": "Restore missing visual spaces in Zotero PDF Reading Mode using gaps in the original PDF text layer.",
+      "min_zotero_version": "10.0.11",
+      "max_zotero_version": "10.0.*",
+      "update_url": "https://raw.githubusercontent.com/holamochi/awesome-zotero-plugin/main/updates/reader-word-spacing.json",
+      "parse_success": true
+    },
+    {
+      "tag": "reader-kit-v0.4.1",
+      "published_at": "2026-12-29T03:58:53Z",
+      "xpi_asset_id": 962654518,
+      "xpi_name": "reader-kit.xpi",
+      "xpi_download_url": "https://github.com/holamochi/ReaderKit/releases/download/reader-kit-v0.4.1/reader-kit.xpi",
+      "addon_id": "reader-kit@local",
+      "addon_name": "Reader Kit",
+      "addon_version": "0.4.1",
+      "addon_description": "Read papers with translation, chat, notes and a clean Reading Mode.",
+      "min_zotero_version": "10.0.11",
+      "max_zotero_version": "11.*",
+      "update_url": "https://raw.githubusercontent.com/holamochi/ReaderKit/main/updates/reader-kit.json",
+      "parse_success": true
+    }
+  ]
+}
