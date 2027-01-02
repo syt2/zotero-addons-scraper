@@ -1,0 +1,35 @@
+{
+  "enrichment": {
+    "zh": "在 Zotero 中选中条目后，以关系图展示最相关的 10 篇论文及链接，支持按出版商、国家筛选和多种排序。",
+    "en": "Select a Zotero item to open a tab with a graph of its 10 most related papers and a linked list. It searches multiple databases and publishers, supports filtering by publisher or country, eight sort options, and moving any paper to the center.",
+    "tags": [
+      "metadata",
+      "interface"
+    ],
+    "major": 1
+  },
+  "download_stats": {
+    "total_downloads": 50,
+    "recent_downloads_180d": 50,
+    "latest_release_at": "2026-12-27T12:27:38Z",
+    "oldest_release_at": "2026-12-27T12:27:38Z"
+  },
+  "last_checked": "2026-12-28T16:14:05.045720+00:00",
+  "checked_releases": [
+    {
+      "tag": "v1.4.1",
+      "published_at": "2026-12-27T12:27:38Z",
+      "xpi_asset_id": 952132419,
+      "xpi_name": "research-atlas-1.4.1.xpi",
+      "xpi_download_url": "https://github.com/soheilsa-dev/research-atlas/releases/download/v1.4.1/research-atlas-1.4.1.xpi",
+      "addon_id": "research-atlas@local",
+      "addon_name": "Research Atlas",
+      "addon_version": "1.4.1",
+      "addon_description": "Opens a graph of the papers most related to the selected item, with links to each of them.",
+      "min_zotero_version": "11.0",
+      "max_zotero_version": "11.*",
+      "update_url": "https://raw.githubusercontent.com/soheilsa-dev/research-atlas/main/update.json",
+      "parse_success": true
+    }
+  ]
+}
